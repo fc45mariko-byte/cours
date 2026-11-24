@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="L’assurance « facultés » indemnise sur la valeur assurée, au-delà des plafonds du transporteur, à condition de prendre des réserves à temps ; l’assurance-crédit couvre l’impayé.">
+<meta name="theme-color" content="#fcf0f3">
+<title>Assurances · révision interactive</title>
+<style>:root {
+  --papier: #fcf0f3; --surface: #fffafc; --surface-2: #f8e4ea; --encre: #3a2230; --discret: #7d5a6b; --filet: #ecc9d5;
+  --nuit: #8e3b5f; --or: #b58a33; --ok: #2f7a55; --ok-fond: #e1f3ea; --ko: #b0364f; --ko-fond: #fbe0e6;
+  --rayon: 14px; --serif: Georgia, 'Times New Roman', serif; --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --papier: #22161d; --surface: #2c1d26; --surface-2: #38252f; --encre: #f6e6ee; --discret: #c9a9b8; --filet: #533745;
+    --nuit: #f0a6c4; --or: #e3c27a; --ok: #8fd6b3; --ok-fond: #1c3329; --ko: #f4a3b3; --ko-fond: #42202a; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 16px/1.55 var(--sans); overflow-wrap: break-word; }
+#app { max-width: 860px; margin: 0 auto; padding: 16px 16px 48px; }
+a { color: var(--nuit); }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
+h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 4px 0 10px; }
+h2 { font-size: 1.45rem; margin: 2px 0 8px; }
+.surtitre, .type { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--discret); margin: 0; }
+.surtitre a { color: inherit; }
+.idee { font-family: var(--serif); font-size: 1.15rem; border-left: 3px solid var(--or); padding-left: 12px; }
+.small { font-size: .88rem; color: var(--discret); }
+.sommaire ol { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; gap: 6px; }
+.sommaire a { display: block; padding: 8px 12px; border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--surface); text-decoration: none; color: var(--encre); }
+.sommaire a .type { display: block; }
+.sommaire a.fait::after { content: ' ✓'; color: var(--ok); font-weight: 700; }
+.activite { background: var(--surface); border: 1px solid var(--filet); border-radius: 18px; padding: 18px 16px; margin: 22px 0; box-shadow: 0 6px 22px rgba(142, 59, 95, .08); scroll-margin-top: 12px; }
+.consigne { margin: 0 0 12px; }
+.btn { font: inherit; font-weight: 600; border: 1px solid var(--nuit); background: var(--nuit); color: #fff; border-radius: 999px; padding: 9px 16px; cursor: pointer; min-height: 42px; }
+.btn.discret { background: transparent; color: var(--nuit); }
+.btn:focus-visible, button:focus-visible, input:focus-visible, .noeud:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.retour p { margin: 8px 0; }
+.succes { color: var(--ok); font-weight: 700; }
+.echec { color: var(--ko); font-weight: 700; }
+.pourquoi { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border-left: 4px solid var(--or); }
+.pourquoi p { margin: 6px 0 0; }
+.eviter { font-size: .95rem; }
+/* ordre */
+.ordre { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.carte { display: grid; grid-template-columns: auto auto 1fr auto; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--filet); border-radius: 12px; background: var(--papier); }
+.carte.tire { opacity: .75; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.carte.ok { border-color: var(--ok); background: var(--ok-fond); }
+.carte.ko { border-color: var(--ko); background: var(--ko-fond); }
+.carte .casse { grid-column: 1 / -1; font-size: .92rem; }
+.poignee { cursor: grab; touch-action: none; user-select: none; font-size: 1.3rem; color: var(--discret); padding: 4px; }
+.num { font-weight: 700; color: var(--nuit); min-width: 1.4em; }
+.fleches { display: flex; gap: 4px; }
+.mini { font: inherit; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--filet); background: var(--surface); color: var(--encre); cursor: pointer; }
+.mini[disabled] { opacity: .3; cursor: default; }
+/* curseurs */
+.commandes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.commande { display: grid; gap: 2px; }
+.commande.ligne { grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.commande label { font-weight: 600; font-size: .95rem; }
+.valeur { font-variant-numeric: tabular-nums; color: var(--nuit); font-weight: 700; }
+input[type='range'] { width: 100%; accent-color: var(--nuit); height: 32px; }
+.bascule { width: 22px; height: 22px; accent-color: var(--nuit); }
+.sortie { margin-top: 14px; padding: 12px; border-radius: 12px; background: var(--papier); border: 1px dashed var(--filet); overflow-x: auto; }
+.sortie table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.sortie th, .sortie td { padding: 6px 8px; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: top; }
+.sortie td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sortie .gros { font-family: var(--serif); font-size: 1.5rem; color: var(--nuit); }
+.v { color: var(--ok); font-weight: 700; } .a { color: #8a5a00; font-weight: 700; } .r { color: var(--ko); font-weight: 700; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .a { color: #e3c27a; } }
+.chaine-couts { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.chaine-couts span { flex: 1 1 88px; padding: 6px; border-radius: 8px; font-size: .78rem; text-align: center; border: 1px solid var(--filet); }
+.chaine-couts .vendeur { background: #f6d5e1; color: #5a1f39; } .chaine-couts .acheteur { background: #d9e8f6; color: #1f3e5a; }
+.chaine-couts .risque { outline: 3px solid var(--or); outline-offset: -3px; }
+.jauge { height: 12px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.jauge > span { display: block; height: 100%; background: var(--nuit); }
+.defis { margin-top: 12px; }
+.defis ul { margin: 6px 0 0; padding-left: 1.2em; }
+.defis li.fait { color: var(--ok); }
+/* chaîne */
+.declencheurs { display: grid; gap: 8px; }
+.declencheur { font: inherit; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--filet); background: var(--papier); color: var(--encre); cursor: pointer; min-height: 44px; }
+.declencheur.actif { border-color: var(--nuit); box-shadow: inset 4px 0 0 var(--nuit); }
+.eclair { margin-right: 6px; }
+.scene { margin-top: 12px; }
+.evenement { font-weight: 600; }
+.etapes-chaine { margin: 8px 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.etapes-chaine li { padding: 6px 10px; border-left: 3px solid var(--nuit); background: var(--papier); border-radius: 0 8px 8px 0; }
+.apparait { animation: apparait .35s ease-out; }
+@keyframes apparait { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .apparait { animation: none; } }
+.prediction { width: 100%; font: inherit; padding: 8px; border-radius: 10px; border: 1px solid var(--filet); background: var(--papier); color: var(--encre); }
+/* schéma */
+.palette { display: flex; flex-wrap: wrap; gap: 6px; }
+.palette button { font: inherit; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 2px solid var(--c); background: transparent; color: var(--encre); cursor: pointer; min-height: 40px; }
+.palette button[aria-pressed='true'] { background: var(--c); color: #fff; }
+.pastille { width: 12px; height: 12px; border-radius: 50%; background: var(--c); display: inline-block; }
+.palette button[aria-pressed='true'] .pastille { background: #fff; }
+.legende { display: flex; flex-wrap: wrap; gap: 12px; font-size: .85rem; color: var(--discret); }
+.legende span { display: inline-flex; align-items: center; gap: 5px; }
+.schema-cadre { border: 1px solid var(--filet); border-radius: 12px; background: var(--papier); margin-top: 8px; }
+.schema-svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.noeud { cursor: pointer; }
+.noeud rect { fill: var(--surface); stroke: var(--nuit); stroke-width: 2; }
+.noeud.choisi rect { fill: var(--nuit); }
+.noeud.choisi text { fill: #fff; }
+.noeud text { fill: var(--encre); font: 700 20px var(--sans); }
+.repere { stroke: var(--papier); stroke-width: 3; }
+.repere-num { fill: #fff; font: 800 15px var(--sans); pointer-events: none; }
+.legende-liens { margin: 8px 0 0; padding-left: 1.6em; font-size: .92rem; display: grid; gap: 3px; }
+.legende-liens li::marker { font-weight: 800; color: var(--c); }
+.correct { margin-top: 12px; }
+.correct .schema-svg { border: 1px solid var(--filet); border-radius: 12px; background: var(--papier); margin-top: 6px; }
+.correct .noeud { cursor: default; }
+.casses { margin: 6px 0; padding-left: 1.2em; font-size: .92rem; }
+/* casser */
+.deux { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.aide { margin: 0 0 6px; }
+.mecanisme { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.mecanisme li { display: grid; grid-template-columns: auto 1fr; gap: 8px; padding: 8px 10px; border-radius: 10px; }
+.mecanisme .marche { background: var(--ok-fond); } .mecanisme .panne { background: var(--ko-fond); }
+.mecanisme .etat { font-weight: 800; } .marche .etat { color: var(--ok); } .panne .etat { color: var(--ko); }
+.mecanisme .casse { font-size: .9rem; }
+/* trous */
+.trous { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.boite { border: 1px solid var(--filet); border-radius: 12px; padding: 10px 12px; background: var(--papier); position: relative; }
+.boite p { margin: 0; line-height: 2.1; }
+.boite-titre { font-weight: 700; color: var(--nuit); line-height: 1.4 !important; margin-bottom: 4px !important; }
+.trou { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+.trou input { font: inherit; max-width: 100%; padding: 3px 6px; border: 0; border-bottom: 2px solid var(--nuit); background: var(--surface); color: var(--encre); border-radius: 6px 6px 0 0; }
+.trou input.ok { border-color: var(--ok); background: var(--ok-fond); }
+.trou input.ko { border-color: var(--ko); background: var(--ko-fond); }
+.attendu { color: var(--ko); font-weight: 700; font-size: .9rem; }
+.pied { margin-top: 32px; border-top: 1px solid var(--filet); padding-top: 12px; }
+.suite { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.index-liste { list-style: none; padding: 0; display: grid; gap: 10px; }
+.index-liste a { display: block; padding: 14px; border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--surface); text-decoration: none; color: var(--encre); }
+.index-liste a strong { font-family: var(--serif); font-size: 1.15rem; display: block; }
+@media print { .actions, .palette, .fleches, .poignee { display: none; } .activite { break-inside: avoid; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div id="app"><noscript>Cette page de révision a besoin de JavaScript.</noscript></div>
+<script>window.CHAPITRES = [{"id":"tci.operation","titre":"L’opération d’import-export"},{"id":"tci.incoterms","titre":"Incoterms® 2020"},{"id":"tci.transport","titre":"Transport international"},{"id":"tci.documents","titre":"Documents du commerce international"},{"id":"tci.paiement","titre":"Paiements internationaux"},{"id":"tci.change","titre":"Risque de change"},{"id":"tci.assurance","titre":"Assurances"},{"id":"tci.douane","titre":"Douane"},{"id":"tci.intra-ue","titre":"Échanges intracommunautaires"}];</script>
+<script>(function () {
+  // Risques : [libellé, couvert en C, en B, en A]
+  var RISQUES = [
+    ['Incendie ou explosion', 1, 1, 1], ['Naufrage, échouement', 1, 1, 1], ['Collision du navire', 1, 1, 1], ['Contribution à l’avarie commune', 1, 1, 1],
+    ['Tremblement de terre, foudre', 0, 1, 1], ['Entrée d’eau de mer dans la cale', 0, 1, 1], ['Vol', 0, 0, 1], ['Casse lors de la manutention', 0, 0, 1],
+    ['Mouille (eau de pluie, condensation)', 0, 0, 1], ['Emballage insuffisant', 0, 0, 0], ['Vice propre de la marchandise', 0, 0, 0], ['Retard', 0, 0, 0], ['Freinte de route (perte normale de poids)', 0, 0, 0],
+  ];
+  var CLAUSES = ['Clauses C', 'Clauses B', 'Clauses A'];
+  window.CHAPITRE = {
+    id: 'tci.assurance', matiere: 'Techniques du commerce international', matiereId: 'tci',
+    titre: 'Assurances',
+    idee: 'L’assurance « facultés » indemnise sur la valeur assurée, au-delà des plafonds du transporteur, à condition de prendre des réserves à temps ; l’assurance-crédit couvre l’impayé.',
+    activites: [
+      {
+        id: 'clauses', type: 'curseurs', titre: 'Un sinistre, trois niveaux de garantie',
+        consigne: 'Choisissez le sinistre et le niveau de garantie (Institute Cargo Clauses 2009). Faites varier la valeur CIF : voyez ce que l’assureur paie.',
+        variables: [
+          { id: 'r', label: 'Sinistre', valeurs: RISQUES.map(function (r) { return r[0]; }), val: 6 },
+          { id: 'c', label: 'Garantie souscrite', valeurs: CLAUSES, val: 0 },
+          { id: 'cif', label: 'Valeur CIF de la marchandise', min: 5000, max: 200000, step: 5000, val: 60000, unite: '€' },
+          { id: 'res', label: 'Réserves écrites et motivées prises dans le délai', bascule: true, val: true },
+        ],
+        calcul: function (v, U) {
+          var r = RISQUES[v.r], couvert = r[v.c + 1] === 1, exclu = !r[3];
+          var vala = v.cif * 1.1;
+          var paie = couvert ? vala : 0;
+          var html = '<p>' + r[0] + ' en ' + CLAUSES[v.c] + ' : <span class="gros ' + (couvert ? 'v' : 'r') + '">' + (couvert ? 'couvert' : exclu ? 'exclu, même en A' : 'non couvert') + '</span></p>' +
+            '<table><tr><th>Valeur assurée (110 % du CIF)</th><td class="n">' + U.eur(vala) + '</td></tr><tr><th>Indemnité (perte totale)</th><td class="n gros">' + U.eur(paie) + '</td></tr>' +
+            '<tr><th>Recours de l’assureur contre le transporteur</th><td>' + (!couvert ? '—' : v.res ? 'préservé : l’assureur, subrogé, se retourne contre le transporteur' : '<span class="r">compromis</span> : sans réserves à temps, la marchandise est présumée livrée conforme ; l’assureur peut réduire ou refuser l’indemnité') + '</td></tr></table>';
+          return { html: html, etat: { couvert: couvert, exclu: exclu } };
+        },
+        defis: [
+          { texte: 'Un sinistre couvert en B mais pas en C.', test: function (v) { var r = RISQUES[v.r]; return v.c === 1 && r[2] && !r[1]; } },
+          { texte: 'Un sinistre que seules les clauses A couvrent.', test: function (v) { var r = RISQUES[v.r]; return v.c === 2 && r[3] && !r[2]; } },
+          { texte: 'Un sinistre jamais couvert, même en A.', test: function (v, e) { return e.exclu && v.c === 2; } },
+        ],
+        pourquoi: 'C et B couvrent une liste d’événements majeurs ; A couvre tout sauf les exclusions. Certaines pertes ne sont jamais assurées car elles ne sont pas fortuites (vice propre, emballage insuffisant, freinte, retard). L’indemnité porte sur la valeur assurée, et le recours contre le transporteur suppose des réserves à temps. [Établi ; réduction en l’absence de réserves : simplifié]',
+      },
+      {
+        id: 'evenements', type: 'chaine', titre: 'Avarie commune et réserves tardives',
+        consigne: 'Déclenchez un événement et suivez qui paie.',
+        evenements: [
+          {
+            id: 'avarie', label: 'Le capitaine jette une partie de la cargaison à la mer pour sauver le navire',
+            etapes: ['C’est un sacrifice volontaire dans l’intérêt commun : une avarie commune est déclarée.', 'Le coût du sacrifice est réparti entre le navire et toutes les cargaisons, au prorata de leur valeur (Règles d’York et d’Anvers).', 'Votre marchandise est intacte, mais vous devez verser une contribution.', 'L’armateur peut retenir votre marchandise tant que cette contribution n’est pas garantie.', 'Votre assureur facultés (même en clauses C) prend en charge la contribution et fournit la garantie.'],
+            pourquoi: 'L’avarie commune fait payer ceux qui ont été <strong>sauvés</strong>, pas seulement ceux qui ont perdu. Sans assurance, un chargeur dont la marchandise est intacte peut devoir payer une somme importante pour la récupérer. [Établi]',
+            eviter: 'rien n’évite la contribution ; seule une assurance facultés la prend en charge.',
+          },
+          {
+            id: 'reserves', label: 'Mouille constatée au déballage ; les réserves au transporteur maritime sont envoyées au bout de 5 jours',
+            etapes: ['En maritime, les réserves doivent être écrites, précises et motivées, dans les 3 jours pour un dommage non apparent.', 'À 5 jours, elles sont tardives : la marchandise est présumée livrée conforme.', 'Le recours contre le transporteur devient très difficile : c’est au réceptionnaire de prouver que le dommage a eu lieu pendant le transport.', 'L’assureur, qui comptait exercer ce recours, peut réduire ou refuser l’indemnité.'],
+            pourquoi: 'L’assureur indemnise puis se retourne contre le responsable (subrogation). Les délais de réserves existent pour figer la preuve : le réceptionnaire doit protéger ce recours. [Établi ; délais : mer 3 j, CMR 7 j, air 14 j]',
+            eviter: 'contrôler à la livraison, réserves écrites immédiates, puis confirmation motivée dans le délai.',
+          },
+          {
+            id: 'credit', label: 'Le client étranger fait faillite avec 80 000 € de factures impayées ; l’assurance-crédit garantit 90 %',
+            etapes: ['L’assurance facultés ne couvre pas ce risque : la marchandise est arrivée intacte.', 'L’assureur-crédit avait accordé une limite (agrément) sur ce client.', 'Si la créance est dans la limite, il indemnise un pourcentage : ici 72 000 €.', 'Les 8 000 € restants sont la quotité non garantie, supportée par l’exportateur.'],
+            pourquoi: 'L’assurance facultés couvre la marchandise, l’assurance-crédit couvre le paiement. La quotité non garantie incite l’exportateur à rester prudent. [Établi ; pourcentage variable selon le contrat]',
+            eviter: 'respecter les limites accordées par client, ou exiger un crédit documentaire.',
+          },
+        ],
+      },
+      {
+        id: 'sinistre-ordre', type: 'ordre', titre: 'La procédure en cas de dommage',
+        consigne: 'Mettez dans l’ordre ce que fait le réceptionnaire face à un colis endommagé.',
+        items: [
+          { id: 'constat', texte: 'Constater le dommage à la livraison, en présence du livreur si possible', siMalPlace: 'tout ce qui suit repose sur un constat : sans lui, il n’y a rien à motiver.' },
+          { id: 'reserves', texte: 'Adresser au transporteur des réserves écrites, précises et motivées, dans le délai', siMalPlace: 'des réserves tardives font présumer une livraison conforme et compromettent le recours.' },
+          { id: 'assureur', texte: 'Prévenir l’assureur (ou le commissaire d’avaries) et demander une expertise', siMalPlace: 'l’expertise doit intervenir vite, avant que la marchandise soit déplacée ou utilisée ; elle suppose le dommage constaté.' },
+          { id: 'dossier', texte: 'Constituer le dossier : police ou certificat, facture, document de transport, réserves, rapport d’expertise', siMalPlace: 'le dossier rassemble les pièces produites aux étapes précédentes : il ne peut pas les précéder.' },
+          { id: 'indem', texte: 'L’assureur indemnise sur la base de la valeur assurée', siMalPlace: 'l’assureur ne paie qu’au vu du dossier complet.' },
+          { id: 'recours', texte: 'L’assureur, subrogé, exerce le recours contre le transporteur', siMalPlace: 'la subrogation suppose que l’assureur ait d’abord payé.' },
+        ],
+        pourquoi: 'L’ordre suit la logique de la preuve : constater, conserver le recours (réserves), faire chiffrer (expertise), documenter, être indemnisé ; l’assureur récupère ensuite ce qu’il peut auprès du responsable. [Établi]',
+      },
+      {
+        id: 'memoire', type: 'trous', titre: 'Assurances : de mémoire',
+        consigne: 'Complétez sans regarder.',
+        boites: [
+          { titre: 'Garanties ICC 2009', contenu: ['La plus large : clauses ', { r: ['A'] }, ' ; la plus restreinte : clauses ', { r: ['C'] }] },
+          { titre: 'Polices', contenu: ['Une expédition : police ', { r: ['au voyage'] }, ' ; toutes les expéditions d’une période : police d’', { r: ['abonnement'] }, ' (ou flottante)'] },
+          { titre: 'Délais de réserves', contenu: ['Mer : ', { r: ['3'] }, ' jours ; route (CMR) : ', { r: ['7'] }, ' jours ; air : ', { r: ['14'] }, ' jours'] },
+          { titre: 'Avaries', contenu: ['Supportée par le seul propriétaire : avarie ', { r: ['particulière'] }, ' ; répartie entre tous : avarie ', { r: ['commune'] }] },
+          { titre: 'Impayé', contenu: ['Le risque de non-paiement se couvre par l’assurance-', { r: ['crédit', 'credit'] }] },
+        ],
+        pourquoi: 'Deux assurances, deux objets : la marchandise (facultés, avec ses niveaux A, B, C) et la créance (assurance-crédit). Les délais de réserves conditionnent l’indemnisation. [Établi]',
+      },
+    ],
+  };
+})();
+</script>
+<script>// Moteur des pages de révision interactives (sans QCM). Lit window.CHAPITRE et window.CHAPITRES.
+// Six formats : ordre (construire le processus), curseurs (variables), chaine (cause et effet),
+// schema (relier les acteurs), casser (retirer un élément), trous (compléter le schéma de mémoire).
+(function () {
+  'use strict';
+  var C = window.CHAPITRE;
+  var TOUS = window.CHAPITRES || [];
+
+  // ---------- utilitaires ----------
+  function h(tag, attrs) {
+    var e = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) ajouter(e, arguments[i]);
+    return e;
+  }
+  function ajouter(e, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { ajouter(e, x); }); return; }
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  var SVG = 'http://www.w3.org/2000/svg';
+  function s(tag, attrs) {
+    var e = document.createElementNS(SVG, tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+  var ARTICLES = /^(le|la|les|l'|un|une|des|du|de la|de l'|d')\s*/;
+  function norm(x) {
+    return String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[’`]/g, "'").replace(/(\d),(\d)/g, '$1.$2').replace(/®/g, '')
+      .replace(/[^a-z0-9.%'<>=+/-]+/g, ' ').trim().replace(ARTICLES, '').trim();
+  }
+  function nombre(x, d) {
+    if (d == null) d = 0;
+    return Number(x).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/ /g, ' ');
+  }
+  var U = {
+    n: nombre,
+    eur: function (x, d) { return nombre(x, d == null ? 0 : d) + ' €'; },
+    pct: function (x, d) { return nombre(x * 100, d == null ? 1 : d) + ' %'; },
+    esc: function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); },
+  };
+  window.U = U;
+  function melanger(arr) {
+    var a = arr.slice();
+    for (var essai = 0; essai < 20; essai++) {
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+      if (a.some(function (x, k) { return x !== arr[k]; })) return a;
+    }
+    return a.slice().reverse();
+  }
+  var CLE = 'revision:' + C.id;
+  function lireFaits() { try { return JSON.parse(localStorage.getItem(CLE) || '{}'); } catch (e) { return {}; } }
+  function noterFait(id) {
+    var f = lireFaits(); f[id] = Date.now();
+    try { localStorage.setItem(CLE, JSON.stringify(f)); } catch (e) { /* stockage indisponible */ }
+    var lien = document.querySelector('[data-nav="' + id + '"]');
+    if (lien) lien.classList.add('fait');
+  }
+  function bouton(texte, action, classe) { return h('button', { type: 'button', class: 'btn' + (classe ? ' ' + classe : ''), onclick: action }, texte); }
+
+  // Explication finale d'une activité.
+  function blocPourquoi(texte) {
+    return h('div', { class: 'pourquoi', hidden: true, role: 'status' }, h('strong', {}, 'Pourquoi le système se comporte ainsi'), h('p', { html: texte }));
+  }
+  function montrer(bloc, id) { if (bloc) { bloc.hidden = false; } noterFait(id); }
+
+  // ---------- 1. Construire le processus ----------
+  function ordre(a, zone, fin) {
+    var courant = melanger(a.items);
+    var liste = h('ol', { class: 'ordre' });
+    var retour = h('div', { class: 'retour', 'aria-live': 'polite' });
+    var verifie = false;
+    function rendre() {
+      liste.replaceChildren.apply(liste, courant.map(function (it, i) {
+        var li = h('li', { class: 'carte', 'data-id': it.id },
+          h('span', { class: 'poignee', title: 'Glisser pour déplacer', 'aria-hidden': 'true' }, '⠿'),
+          h('span', { class: 'num' }, String(i + 1)),
+          h('span', { class: 'texte' }, it.texte),
+          h('span', { class: 'fleches' },
+            h('button', { type: 'button', class: 'mini haut', 'aria-label': 'Monter : ' + it.texte, disabled: i === 0, onclick: function () { bouger(i, -1); } }, '↑'),
+            h('button', { type: 'button', class: 'mini bas', 'aria-label': 'Descendre : ' + it.texte, disabled: i === courant.length - 1, onclick: function () { bouger(i, 1); } }, '↓')));
+        li.querySelector('.poignee').addEventListener('pointerdown', function (e) { glisser(e, li); });
+        return li;
+      }));
+    }
+    function bouger(i, d) {
+      var j = i + d; if (j < 0 || j >= courant.length) return;
+      var t = courant[i]; courant[i] = courant[j]; courant[j] = t;
+      rendre(); retour.replaceChildren();
+      var b = liste.children[j].querySelector(d < 0 ? '.haut' : '.bas');
+      (b && !b.disabled ? b : liste.children[j].querySelector('.mini:not([disabled])')).focus();
+    }
+    function glisser(e, li) {
+      // Écoute sur la fenêtre : déplacer la carte dans le DOM annulerait une capture du pointeur.
+      e.preventDefault();
+      var pid = e.pointerId; li.classList.add('tire');
+      function bouge(ev) {
+        if (ev.pointerId !== pid) return;
+        ev.preventDefault();
+        var autres = Array.prototype.filter.call(liste.children, function (x) { return x !== li; });
+        var avant = autres.find(function (x) { var r = x.getBoundingClientRect(); return ev.clientY < r.top + r.height / 2; });
+        if (avant) { if (li.nextSibling !== avant) liste.insertBefore(li, avant); } else if (liste.lastChild !== li) liste.append(li);
+      }
+      function lache(ev) {
+        if (ev.pointerId !== pid) return;
+        window.removeEventListener('pointermove', bouge); window.removeEventListener('pointerup', lache); window.removeEventListener('pointercancel', lache);
+        var ids = Array.prototype.map.call(liste.children, function (x) { return x.getAttribute('data-id'); });
+        courant = ids.map(function (id) { return a.items.find(function (x) { return x.id === id; }); });
+        rendre(); retour.replaceChildren();
+      }
+      window.addEventListener('pointermove', bouge, { passive: false }); window.addEventListener('pointerup', lache); window.addEventListener('pointercancel', lache);
+    }
+    function verifier() {
+      verifie = true; var erreurs = 0;
+      Array.prototype.forEach.call(liste.children, function (li, i) {
+        var it = courant[i]; var ok = it.id === a.items[i].id;
+        li.classList.toggle('ok', ok); li.classList.toggle('ko', !ok);
+        if (!ok) { erreurs++; li.append(h('div', { class: 'casse' }, h('strong', {}, 'Ce qui casse : '), it.siMalPlace)); }
+      });
+      if (!erreurs) { retour.replaceChildren(h('p', { class: 'succes' }, a.succes || 'Le processus est complet : chaque étape dispose de ce dont elle a besoin.')); fin(); }
+      else retour.replaceChildren(h('p', { class: 'echec' }, erreurs + ' étape' + (erreurs > 1 ? 's sont mal placées' : ' est mal placée') + ' : lisez ce qui casse, puis corrigez.'), solution);
+    }
+    var solution = bouton('Voir l’ordre qui fonctionne', function () { courant = a.items.slice(); rendre(); verifier(); }, 'discret');
+    rendre();
+    zone.append(liste, h('div', { class: 'actions' }, bouton('Vérifier le processus', function () { rendre(); verifier(); })), retour);
+  }
+
+  // ---------- 2. Curseurs et variables ----------
+  function curseurs(a, zone, fin) {
+    var v = {}; var touche = false;
+    var sortie = h('div', { class: 'sortie', 'aria-live': 'polite' });
+    var defis = (a.defis || []).map(function (d) { return { d: d, el: h('li', {}, d.texte), ok: false }; });
+    var commandes = a.variables.map(function (x) {
+      v[x.id] = x.val;
+      var aff = h('output', { class: 'valeur' });
+      var input;
+      function maj() {
+        aff.textContent = x.valeurs ? x.valeurs[v[x.id]] : x.bascule ? (v[x.id] ? 'oui' : 'non') : (x.fmt ? x.fmt(v[x.id]) : nombre(v[x.id], x.dec || 0) + (x.unite ? ' ' + x.unite : ''));
+      }
+      if (x.bascule) {
+        input = h('input', { type: 'checkbox', id: a.id + '-' + x.id, class: 'bascule' });
+        input.checked = !!x.val;
+        input.addEventListener('change', function () { v[x.id] = input.checked; maj(); calculer(true); });
+      } else {
+        input = h('input', { type: 'range', id: a.id + '-' + x.id, min: x.valeurs ? 0 : x.min, max: x.valeurs ? x.valeurs.length - 1 : x.max, step: x.valeurs ? 1 : (x.step || 1), value: x.val });
+        input.addEventListener('input', function () { v[x.id] = Number(input.value); maj(); calculer(true); });
+      }
+      maj();
+      return h('div', { class: 'commande' + (x.bascule ? ' ligne' : '') }, h('label', { for: a.id + '-' + x.id }, x.label), x.bascule ? input : null, aff, x.bascule ? null : input);
+    });
+    function calculer(utilisateur) {
+      var r = a.calcul(v, U); var html = typeof r === 'string' ? r : r.html; var etat = typeof r === 'string' ? null : r.etat;
+      sortie.innerHTML = html;
+      defis.forEach(function (x) {
+        if (!x.ok && utilisateur && x.d.test(v, etat)) { x.ok = true; x.el.classList.add('fait'); x.el.append(h('span', { class: 'coche' }, ' ✓ ' + (x.d.bravo || 'trouvé'))); }
+      });
+      if (utilisateur && !touche) { touche = true; fin(); }
+    }
+    zone.append(h('div', { class: 'commandes' }, commandes), sortie);
+    if (defis.length) zone.append(h('div', { class: 'defis' }, h('strong', {}, 'À trouver en bougeant les curseurs'), h('ul', {}, defis.map(function (x) { return x.el; }))));
+    calculer(false);
+  }
+
+  // ---------- 3. Cause et effet ----------
+  function chaine(a, zone, fin) {
+    var scene = h('div', { class: 'scene', 'aria-live': 'polite' });
+    var boutons = a.evenements.map(function (ev) {
+      return h('button', { type: 'button', class: 'declencheur', 'data-ev': ev.id, onclick: function () { lancer(ev); } }, h('span', { class: 'eclair', 'aria-hidden': 'true' }, '⚡'), ev.label);
+    });
+    function lancer(ev) {
+      boutons.forEach(function (b) { b.classList.toggle('actif', b.getAttribute('data-ev') === ev.id); });
+      var n = 0;
+      var liste = h('ol', { class: 'etapes-chaine' });
+      var prediction = h('textarea', { class: 'prediction', rows: 2, placeholder: 'Avant de cliquer : que se passe-t-il ensuite ? (pour vous, rien n’est corrigé)', 'aria-label': 'Votre prédiction' });
+      var suite = bouton('Et ensuite ?', etape);
+      var conclusion = h('div', { class: 'pourquoi', hidden: true }, h('strong', {}, 'Pourquoi'), h('p', { html: ev.pourquoi }), ev.eviter ? h('p', { class: 'eviter', html: '<strong>Ce qui l’aurait évité : </strong>' + ev.eviter }) : null);
+      function etape() {
+        liste.append(h('li', { class: 'apparait' }, ev.etapes[n])); n++;
+        prediction.value = '';
+        if (n >= ev.etapes.length) { suite.remove(); prediction.remove(); conclusion.hidden = false; fin(ev.id); }
+        else suite.textContent = 'Et ensuite ? (' + n + '/' + ev.etapes.length + ')';
+      }
+      scene.replaceChildren(h('p', { class: 'evenement' }, h('strong', {}, 'Événement : '), ev.label), ev.contexte ? h('p', { class: 'small' }, ev.contexte) : null, liste, prediction, h('div', { class: 'actions' }, suite), conclusion);
+      etape();
+    }
+    zone.append(h('div', { class: 'declencheurs' }, boutons), scene);
+  }
+
+  // ---------- 4. Relier les acteurs ----------
+  function schema(a, zone, fin) {
+    var W = a.largeur || 600, H = a.hauteur || 460, NW = a.noeudL || 190, NH = a.noeudH || 60;
+    var types = a.types; var courant = types[0].id; var sel = null; var liens = [];
+    var noeud = {}; a.noeuds.forEach(function (n) { noeud[n.id] = n; });
+    var retour = h('div', { class: 'retour', 'aria-live': 'polite' });
+    var palette = h('div', { class: 'palette', role: 'group', 'aria-label': 'Type de flux à tracer' }, types.map(function (t) {
+      return h('button', { type: 'button', class: 'flux-' + t.id, 'data-type': t.id, 'aria-pressed': String(t.id === courant), style: '--c:' + t.couleur, onclick: function () { courant = t.id; Array.prototype.forEach.call(palette.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === courant)); }); } }, h('span', { class: 'pastille' }), t.label);
+    }));
+    function dessin(classe) {
+      var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'schema-svg ' + (classe || ''), role: 'img' });
+      var defs = s('defs');
+      types.concat([{ id: 'ko', couleur: '#c0392b' }]).forEach(function (t) {
+        var m = s('marker', { id: classe + '-fl-' + t.id + '-' + a.id, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+        m.append(s('path', { d: 'M0,0 L10,5 L0,10 z', fill: t.couleur })); defs.append(m);
+      });
+      svg.append(defs, s('g', { class: 'liens' }), s('g', { class: 'noeuds' }));
+      return svg;
+    }
+    var svg = dessin('jeu');
+    function bord(cx, cy, dx, dy) {
+      var t = Math.min(dx ? (NW / 2 + 4) / Math.abs(dx) : Infinity, dy ? (NH / 2 + 4) / Math.abs(dy) : Infinity);
+      return [cx + dx * t, cy + dy * t];
+    }
+    function tracer(cible, ls, prefixe, etiquettes) {
+      var g = cible.querySelector('.liens'); g.replaceChildren();
+      var paires = {};
+      ls.forEach(function (l) { var k = [l.de, l.a].sort().join('|'); (paires[k] = paires[k] || []).push(l); });
+      ls.forEach(function (l) {
+        var A = noeud[l.de], B = noeud[l.a]; var k = [l.de, l.a].sort().join('|'); var groupe = paires[k];
+        var idx = groupe.indexOf(l); var off = (idx - (groupe.length - 1) / 2) * 22;
+        var P = noeud[k.split('|')[0]], Q = noeud[k.split('|')[1]];
+        var lx = Q.x - P.x, ly = Q.y - P.y, len = Math.hypot(lx, ly) || 1; var px = -ly / len, py = lx / len;
+        var dx = (B.x - A.x) / len, dy = (B.y - A.y) / len;
+        var a0 = bord(A.x + px * off, A.y + py * off, dx, dy), b0 = bord(B.x + px * off, B.y + py * off, -dx, -dy);
+        var t = types.find(function (x) { return x.id === l.type; });
+        var couleur = l.etat === 'ko' ? '#c0392b' : t.couleur;
+        var ligne = s('line', { x1: a0[0], y1: a0[1], x2: b0[0], y2: b0[1], stroke: couleur, 'stroke-width': 4, 'marker-end': 'url(#' + prefixe + '-fl-' + (l.etat === 'ko' ? 'ko' : l.type) + '-' + a.id + ')', class: 'lien ' + (l.etat || ''), 'data-de': l.de, 'data-a': l.a, 'data-type': l.type });
+        if (l.etat === 'ko') ligne.setAttribute('stroke-dasharray', '8 6');
+        g.append(ligne);
+        if (etiquettes) {
+          // Repère numéroté au milieu du lien ; le libellé est dans la légende sous le schéma.
+          var num = ls.indexOf(l) + 1, f = 0.5 + ((idx % 2) ? 0.14 : -0.14) * (groupe.length > 1 ? 1 : 0);
+          var mx = a0[0] + (b0[0] - a0[0]) * f, my = a0[1] + (b0[1] - a0[1]) * f;
+          var c = s('circle', { cx: mx, cy: my, r: 13, fill: couleur, class: 'repere' }); g.append(c);
+          var tx = s('text', { x: mx, y: my + 5, class: 'repere-num', 'text-anchor': 'middle' }); tx.textContent = String(num); g.append(tx);
+        }
+      });
+    }
+    function poserNoeuds(cible, interactif) {
+      var g = cible.querySelector('.noeuds'); g.replaceChildren();
+      a.noeuds.forEach(function (n) {
+        var grp = s('g', { class: 'noeud' + (sel === n.id && interactif ? ' choisi' : ''), 'data-noeud': n.id, transform: 'translate(' + (n.x - NW / 2) + ',' + (n.y - NH / 2) + ')' });
+        if (interactif) { grp.setAttribute('tabindex', '0'); grp.setAttribute('role', 'button'); grp.setAttribute('aria-label', n.label.replace(/\n/g, ' ')); }
+        grp.append(s('rect', { width: NW, height: NH, rx: 12 }));
+        var lignes = n.label.split('\n'); var tx = s('text', { x: NW / 2, y: NH / 2 - (lignes.length - 1) * 11 + 7, 'text-anchor': 'middle' });
+        lignes.forEach(function (l, i) { var sp = s('tspan', { x: NW / 2, dy: i ? 22 : 0 }); sp.textContent = l; tx.append(sp); });
+        grp.append(tx);
+        if (interactif) {
+          grp.addEventListener('click', function () { cliquer(n.id); });
+          grp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cliquer(n.id); } });
+        }
+        g.append(grp);
+      });
+    }
+    function cliquer(id) {
+      if (!sel) sel = id;
+      else if (sel === id) sel = null;
+      else {
+        var i = liens.findIndex(function (l) { return l.de === sel && l.a === id && l.type === courant; });
+        if (i >= 0) liens.splice(i, 1); else liens.push({ de: sel, a: id, type: courant });
+        sel = null; liens.forEach(function (l) { delete l.etat; }); retour.replaceChildren();
+      }
+      maj();
+      var f = svg.querySelector('[data-noeud="' + id + '"]'); if (f) f.focus();
+    }
+    function maj() { tracer(svg, liens, 'jeu', false); poserNoeuds(svg, true); aide.textContent = sel ? 'Départ : ' + noeud[sel].label.replace(/\n/g, ' ') + '. Touchez l’acteur d’arrivée.' : 'Choisissez un type de flux, touchez l’acteur de départ, puis l’acteur d’arrivée. Retouchez un même lien pour l’effacer.'; }
+    var nomT = function (id) { return types.find(function (t) { return t.id === id; }).label.toLowerCase(); };
+    var nomN = function (id) { return noeud[id].label.replace(/\n/g, ' '); };
+    function verifier() {
+      var msgs = [];
+      liens.forEach(function (l) {
+        var bon = a.liens.some(function (c) { return c.de === l.de && c.a === l.a && c.type === l.type; });
+        l.etat = bon ? 'ok' : 'ko';
+        if (bon) return;
+        var inverse = a.liens.find(function (c) { return c.de === l.a && c.a === l.de && c.type === l.type; });
+        var autre = a.liens.find(function (c) { return c.de === l.de && c.a === l.a; });
+        msgs.push(nomN(l.de) + ' → ' + nomN(l.a) + ' (' + nomT(l.type) + ') : ' + (inverse ? 'sens inversé. ' + (inverse.si || '') : autre ? 'ce n’est pas ce flux qui circule ici, mais : ' + nomT(autre.type) + (autre.label ? ' (' + autre.label + ')' : '') + '.' : 'ce flux n’existe pas dans ce montage.'));
+      });
+      var manquants = a.liens.filter(function (c) { return !liens.some(function (l) { return l.de === c.de && l.a === c.a && l.type === c.type; }); });
+      tracer(svg, liens, 'jeu', false); poserNoeuds(svg, true);
+      var bons = liens.filter(function (l) { return l.etat === 'ok'; }).length;
+      var contenu = [h('p', { class: manquants.length || msgs.length ? 'echec' : 'succes' }, bons + ' flux corrects sur ' + a.liens.length + (msgs.length ? ', ' + msgs.length + ' incorrect' + (msgs.length > 1 ? 's' : '') : '') + (manquants.length ? ', ' + manquants.length + ' manquant' + (manquants.length > 1 ? 's' : '') : '') + '.')];
+      if (msgs.length) contenu.push(h('ul', { class: 'casses' }, msgs.map(function (m) { return h('li', {}, m); })));
+      if (manquants.length) {
+        var ce = manquants.filter(function (c) { return c.si; }).slice(0, 3);
+        if (ce.length) contenu.push(h('p', { class: 'small' }, h('strong', {}, 'Sans les flux manquants : '), ce.map(function (c) { return c.si; }).join(' ')));
+      }
+      if (!manquants.length && !msgs.length) { contenu.push(h('p', {}, 'Le circuit est complet.')); revelation(true); }
+      else contenu.push(bouton('Révéler le schéma correct', function () { revelation(false); }, 'discret'));
+      retour.replaceChildren.apply(retour, contenu);
+    }
+    var correct = h('div', { class: 'correct', hidden: true });
+    function revelation(reussi) {
+      var sv = dessin('sol'); tracer(sv, a.liens, 'sol', true); poserNoeuds(sv, false);
+      correct.replaceChildren(h('strong', {}, reussi ? 'Le schéma de référence' : 'Le schéma correct (comparez avec le vôtre)'), sv,
+        h('ol', { class: 'legende-liens' }, a.liens.map(function (l) {
+          var t = types.find(function (x) { return x.id === l.type; });
+          return h('li', { style: '--c:' + t.couleur }, h('span', { class: 'pastille' }), ' ' + nomN(l.de) + ' → ' + nomN(l.a) + ' : ', h('strong', {}, l.label || t.label), ' (' + t.label.toLowerCase() + ')');
+        })));
+      correct.hidden = false; fin();
+    }
+    var aide = h('p', { class: 'small aide' });
+    var legende = h('p', { class: 'legende' }, types.map(function (t) { return h('span', { style: '--c:' + t.couleur }, h('span', { class: 'pastille' }), t.label); }));
+    maj();
+    zone.append(palette, aide, h('div', { class: 'schema-cadre' }, svg), h('div', { class: 'actions' },
+      bouton('Vérifier les liens', verifier),
+      bouton('Annuler le dernier', function () { liens.pop(); liens.forEach(function (l) { delete l.etat; }); retour.replaceChildren(); maj(); }, 'discret'),
+      bouton('Tout effacer', function () { liens = []; sel = null; retour.replaceChildren(); maj(); }, 'discret')), retour, legende, correct);
+  }
+
+  // ---------- 5. Casser le mécanisme ----------
+  function casser(a, zone, fin) {
+    var actif = {}; var touche = false;
+    a.elements.forEach(function (e) { actif[e.id] = true; });
+    var etat = h('ol', { class: 'mecanisme', 'aria-live': 'polite' });
+    var extra = h('div', { class: 'sortie' });
+    var interrupteurs = a.elements.map(function (e) {
+      var input = h('input', { type: 'checkbox', class: 'bascule', id: a.id + '-' + e.id, checked: true });
+      input.addEventListener('change', function () { actif[e.id] = input.checked; rendre(); if (!touche) { touche = true; fin(); } });
+      return h('div', { class: 'commande ligne' }, input, h('label', { for: a.id + '-' + e.id }, e.label));
+    });
+    function rendre() {
+      etat.replaceChildren.apply(etat, a.etapes.map(function (st) {
+        var manque = st.requiert.filter(function (id) { return !actif[id]; });
+        var ok = !manque.length;
+        var el = a.elements.find(function (x) { return x.id === manque[0]; });
+        return h('li', { class: ok ? 'marche' : 'panne' }, h('span', { class: 'etat' }, ok ? '✓' : '✗'), h('span', {}, h('strong', {}, st.label), ok ? null : h('span', { class: 'casse' }, ' — sans « ' + el.label + ' » : ' + el.sansLui)));
+      }));
+      if (a.calcul) extra.innerHTML = a.calcul(actif, U); else extra.hidden = true;
+    }
+    rendre();
+    zone.append(h('div', { class: 'deux' }, h('div', {}, h('p', { class: 'small aide' }, 'Éléments du mécanisme (décochez pour retirer)'), interrupteurs), h('div', {}, h('p', { class: 'small aide' }, 'Ce qui fonctionne'), etat, extra)));
+  }
+
+  // ---------- 6. Compléter le schéma de mémoire ----------
+  function trous(a, zone, fin) {
+    var champs = [];
+    var retour = h('div', { class: 'retour', 'aria-live': 'polite' });
+    var grille = h('div', { class: 'trous' + (a.fleches ? ' avec-fleches' : '') }, a.boites.map(function (b, bi) {
+      return h('div', { class: 'boite' }, b.titre ? h('p', { class: 'boite-titre' }, b.titre) : null, h('p', {}, b.contenu.map(function (seg) {
+        if (typeof seg === 'string') return seg;
+        var largeur = Math.max.apply(null, seg.r.map(function (x) { return x.length; }));
+        var input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': seg.aide || ('Case ' + (champs.length + 1) + ' de « ' + (b.titre || 'schéma') + ' »'), style: 'width:' + Math.min(18, Math.max(4, largeur + 1)) + 'em' });
+        var attendu = h('span', { class: 'attendu', hidden: true });
+        champs.push({ input: input, r: seg.r, attendu: attendu });
+        return h('span', { class: 'trou' }, input, attendu);
+      })));
+    }));
+    function verifier() {
+      var faux = 0;
+      champs.forEach(function (c) {
+        var ok = c.r.some(function (x) { return norm(x) === norm(c.input.value); });
+        c.input.classList.toggle('ok', ok); c.input.classList.toggle('ko', !ok);
+        c.attendu.hidden = ok; c.attendu.textContent = ok ? '' : '→ ' + c.r[0];
+        if (!ok) faux++;
+      });
+      if (!faux) { retour.replaceChildren(h('p', { class: 'succes' }, 'Tout est juste : le schéma est reconstruit de mémoire.')); fin(); }
+      else retour.replaceChildren(h('p', { class: 'echec' }, faux + ' case' + (faux > 1 ? 's' : '') + ' à revoir : la réponse attendue s’affiche à côté. Effacez et réessayez sans regarder.'),
+        bouton('Effacer les cases fausses', function () { champs.forEach(function (c) { if (c.input.classList.contains('ko')) { c.input.value = ''; c.input.classList.remove('ko'); c.attendu.hidden = true; } }); retour.replaceChildren(); var p = champs.find(function (c) { return !c.input.value; }); if (p) p.input.focus(); }, 'discret'),
+        bouton('Terminer ici', function () { fin(); }, 'discret'));
+    }
+    zone.append(grille, h('div', { class: 'actions' }, bouton('Vérifier', verifier)), retour);
+  }
+
+  var FORMATS = {
+    ordre: ['Construire le processus', ordre], curseurs: ['Faire varier', curseurs], chaine: ['Cause et effet', chaine],
+    schema: ['Relier les acteurs', schema], casser: ['Casser le mécanisme', casser], trous: ['Compléter de mémoire', trous],
+  };
+
+  // ---------- page ----------
+  function page() {
+    var faits = lireFaits();
+    var racine = document.getElementById('app');
+    var i = TOUS.findIndex(function (x) { return x.id === C.id; });
+    var nav = h('nav', { class: 'sommaire', 'aria-label': 'Activités' }, h('ol', {}, C.activites.map(function (a) {
+      return h('li', {}, h('a', { href: '#' + a.id, 'data-nav': a.id, class: faits[a.id] ? 'fait' : '' }, h('span', { class: 'type' }, FORMATS[a.type][0]), a.titre));
+    })));
+    var sections = C.activites.map(function (a) {
+      var zone = h('div', { class: 'zone' });
+      var pq = a.pourquoi ? blocPourquoi(a.pourquoi) : null;
+      var sec = h('section', { class: 'activite', id: a.id }, h('p', { class: 'type' }, FORMATS[a.type][0]), h('h2', {}, a.titre), h('p', { class: 'consigne', html: a.consigne }), zone, pq);
+      FORMATS[a.type][1](a, zone, function () { montrer(pq, a.id); });
+      return sec;
+    });
+    var prec = TOUS[i - 1], suiv = TOUS[i + 1];
+    racine.replaceChildren();
+    ajouter(racine, [
+      h('header', { class: 'entete' },
+        h('p', { class: 'surtitre' }, h('a', { href: './index.html' }, C.matiere), ' · chapitre ' + (i + 1) + ' / ' + TOUS.length),
+        h('h1', {}, C.titre),
+        h('p', { class: 'idee' }, C.idee),
+        h('p', { class: 'small' }, 'Pas de QCM : manipulez le système, vérifiez, lisez pourquoi. Fonctionne hors ligne, sans compte ; la progression reste sur cet appareil.')),
+      nav, sections,
+      h('footer', { class: 'pied' },
+        h('div', { class: 'suite' }, prec ? h('a', { href: './' + prec.id + '.html' }, '← ' + prec.titre) : h('span'), suiv ? h('a', { href: './' + suiv.id + '.html' }, suiv.titre + ' →') : h('span')),
+        h('p', { class: 'small' }, h('a', { href: './index.html' }, 'Tous les chapitres'), ' · ', h('a', { href: '../../#/synthese/' + C.matiereId + '?ch=' + C.id }, 'Synthèse du chapitre'), ' · ', h('a', { href: location.pathname.split('/').pop(), download: C.id + '.html' }, 'Télécharger cette page (hors ligne)')))]);
+  }
+  page();
+})();
+</script>
+</body>
+</html>

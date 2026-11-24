@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Révision interactive : Techniques du commerce international">
+<meta name="theme-color" content="#fcf0f3">
+<title>Techniques du commerce international · révision interactive</title>
+<style>:root {
+  --papier: #fcf0f3; --surface: #fffafc; --surface-2: #f8e4ea; --encre: #3a2230; --discret: #7d5a6b; --filet: #ecc9d5;
+  --nuit: #8e3b5f; --or: #b58a33; --ok: #2f7a55; --ok-fond: #e1f3ea; --ko: #b0364f; --ko-fond: #fbe0e6;
+  --rayon: 14px; --serif: Georgia, 'Times New Roman', serif; --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --papier: #22161d; --surface: #2c1d26; --surface-2: #38252f; --encre: #f6e6ee; --discret: #c9a9b8; --filet: #533745;
+    --nuit: #f0a6c4; --or: #e3c27a; --ok: #8fd6b3; --ok-fond: #1c3329; --ko: #f4a3b3; --ko-fond: #42202a; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 16px/1.55 var(--sans); overflow-wrap: break-word; }
+#app { max-width: 860px; margin: 0 auto; padding: 16px 16px 48px; }
+a { color: var(--nuit); }
+h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.15; }
+h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 4px 0 10px; }
+h2 { font-size: 1.45rem; margin: 2px 0 8px; }
+.surtitre, .type { font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--discret); margin: 0; }
+.surtitre a { color: inherit; }
+.idee { font-family: var(--serif); font-size: 1.15rem; border-left: 3px solid var(--or); padding-left: 12px; }
+.small { font-size: .88rem; color: var(--discret); }
+.sommaire ol { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; gap: 6px; }
+.sommaire a { display: block; padding: 8px 12px; border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--surface); text-decoration: none; color: var(--encre); }
+.sommaire a .type { display: block; }
+.sommaire a.fait::after { content: ' ✓'; color: var(--ok); font-weight: 700; }
+.activite { background: var(--surface); border: 1px solid var(--filet); border-radius: 18px; padding: 18px 16px; margin: 22px 0; box-shadow: 0 6px 22px rgba(142, 59, 95, .08); scroll-margin-top: 12px; }
+.consigne { margin: 0 0 12px; }
+.btn { font: inherit; font-weight: 600; border: 1px solid var(--nuit); background: var(--nuit); color: #fff; border-radius: 999px; padding: 9px 16px; cursor: pointer; min-height: 42px; }
+.btn.discret { background: transparent; color: var(--nuit); }
+.btn:focus-visible, button:focus-visible, input:focus-visible, .noeud:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.retour p { margin: 8px 0; }
+.succes { color: var(--ok); font-weight: 700; }
+.echec { color: var(--ko); font-weight: 700; }
+.pourquoi { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border-left: 4px solid var(--or); }
+.pourquoi p { margin: 6px 0 0; }
+.eviter { font-size: .95rem; }
+/* ordre */
+.ordre { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.carte { display: grid; grid-template-columns: auto auto 1fr auto; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--filet); border-radius: 12px; background: var(--papier); }
+.carte.tire { opacity: .75; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.carte.ok { border-color: var(--ok); background: var(--ok-fond); }
+.carte.ko { border-color: var(--ko); background: var(--ko-fond); }
+.carte .casse { grid-column: 1 / -1; font-size: .92rem; }
+.poignee { cursor: grab; touch-action: none; user-select: none; font-size: 1.3rem; color: var(--discret); padding: 4px; }
+.num { font-weight: 700; color: var(--nuit); min-width: 1.4em; }
+.fleches { display: flex; gap: 4px; }
+.mini { font: inherit; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--filet); background: var(--surface); color: var(--encre); cursor: pointer; }
+.mini[disabled] { opacity: .3; cursor: default; }
+/* curseurs */
+.commandes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.commande { display: grid; gap: 2px; }
+.commande.ligne { grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.commande label { font-weight: 600; font-size: .95rem; }
+.valeur { font-variant-numeric: tabular-nums; color: var(--nuit); font-weight: 700; }
+input[type='range'] { width: 100%; accent-color: var(--nuit); height: 32px; }
+.bascule { width: 22px; height: 22px; accent-color: var(--nuit); }
+.sortie { margin-top: 14px; padding: 12px; border-radius: 12px; background: var(--papier); border: 1px dashed var(--filet); overflow-x: auto; }
+.sortie table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.sortie th, .sortie td { padding: 6px 8px; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: top; }
+.sortie td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sortie .gros { font-family: var(--serif); font-size: 1.5rem; color: var(--nuit); }
+.v { color: var(--ok); font-weight: 700; } .a { color: #8a5a00; font-weight: 700; } .r { color: var(--ko); font-weight: 700; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .a { color: #e3c27a; } }
+.chaine-couts { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.chaine-couts span { flex: 1 1 88px; padding: 6px; border-radius: 8px; font-size: .78rem; text-align: center; border: 1px solid var(--filet); }
+.chaine-couts .vendeur { background: #f6d5e1; color: #5a1f39; } .chaine-couts .acheteur { background: #d9e8f6; color: #1f3e5a; }
+.chaine-couts .risque { outline: 3px solid var(--or); outline-offset: -3px; }
+.jauge { height: 12px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.jauge > span { display: block; height: 100%; background: var(--nuit); }
+.defis { margin-top: 12px; }
+.defis ul { margin: 6px 0 0; padding-left: 1.2em; }
+.defis li.fait { color: var(--ok); }
+/* chaîne */
+.declencheurs { display: grid; gap: 8px; }
+.declencheur { font: inherit; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--filet); background: var(--papier); color: var(--encre); cursor: pointer; min-height: 44px; }
+.declencheur.actif { border-color: var(--nuit); box-shadow: inset 4px 0 0 var(--nuit); }
+.eclair { margin-right: 6px; }
+.scene { margin-top: 12px; }
+.evenement { font-weight: 600; }
+.etapes-chaine { margin: 8px 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.etapes-chaine li { padding: 6px 10px; border-left: 3px solid var(--nuit); background: var(--papier); border-radius: 0 8px 8px 0; }
+.apparait { animation: apparait .35s ease-out; }
+@keyframes apparait { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .apparait { animation: none; } }
+.prediction { width: 100%; font: inherit; padding: 8px; border-radius: 10px; border: 1px solid var(--filet); background: var(--papier); color: var(--encre); }
+/* schéma */
+.palette { display: flex; flex-wrap: wrap; gap: 6px; }
+.palette button { font: inherit; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 2px solid var(--c); background: transparent; color: var(--encre); cursor: pointer; min-height: 40px; }
+.palette button[aria-pressed='true'] { background: var(--c); color: #fff; }
+.pastille { width: 12px; height: 12px; border-radius: 50%; background: var(--c); display: inline-block; }
+.palette button[aria-pressed='true'] .pastille { background: #fff; }
+.legende { display: flex; flex-wrap: wrap; gap: 12px; font-size: .85rem; color: var(--discret); }
+.legende span { display: inline-flex; align-items: center; gap: 5px; }
+.schema-cadre { border: 1px solid var(--filet); border-radius: 12px; background: var(--papier); margin-top: 8px; }
+.schema-svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.noeud { cursor: pointer; }
+.noeud rect { fill: var(--surface); stroke: var(--nuit); stroke-width: 2; }
+.noeud.choisi rect { fill: var(--nuit); }
+.noeud.choisi text { fill: #fff; }
+.noeud text { fill: var(--encre); font: 700 20px var(--sans); }
+.repere { stroke: var(--papier); stroke-width: 3; }
+.repere-num { fill: #fff; font: 800 15px var(--sans); pointer-events: none; }
+.legende-liens { margin: 8px 0 0; padding-left: 1.6em; font-size: .92rem; display: grid; gap: 3px; }
+.legende-liens li::marker { font-weight: 800; color: var(--c); }
+.correct { margin-top: 12px; }
+.correct .schema-svg { border: 1px solid var(--filet); border-radius: 12px; background: var(--papier); margin-top: 6px; }
+.correct .noeud { cursor: default; }
+.casses { margin: 6px 0; padding-left: 1.2em; font-size: .92rem; }
+/* casser */
+.deux { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.aide { margin: 0 0 6px; }
+.mecanisme { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.mecanisme li { display: grid; grid-template-columns: auto 1fr; gap: 8px; padding: 8px 10px; border-radius: 10px; }
+.mecanisme .marche { background: var(--ok-fond); } .mecanisme .panne { background: var(--ko-fond); }
+.mecanisme .etat { font-weight: 800; } .marche .etat { color: var(--ok); } .panne .etat { color: var(--ko); }
+.mecanisme .casse { font-size: .9rem; }
+/* trous */
+.trous { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.boite { border: 1px solid var(--filet); border-radius: 12px; padding: 10px 12px; background: var(--papier); position: relative; }
+.boite p { margin: 0; line-height: 2.1; }
+.boite-titre { font-weight: 700; color: var(--nuit); line-height: 1.4 !important; margin-bottom: 4px !important; }
+.trou { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+.trou input { font: inherit; max-width: 100%; padding: 3px 6px; border: 0; border-bottom: 2px solid var(--nuit); background: var(--surface); color: var(--encre); border-radius: 6px 6px 0 0; }
+.trou input.ok { border-color: var(--ok); background: var(--ok-fond); }
+.trou input.ko { border-color: var(--ko); background: var(--ko-fond); }
+.attendu { color: var(--ko); font-weight: 700; font-size: .9rem; }
+.pied { margin-top: 32px; border-top: 1px solid var(--filet); padding-top: 12px; }
+.suite { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.index-liste { list-style: none; padding: 0; display: grid; gap: 10px; }
+.index-liste a { display: block; padding: 14px; border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--surface); text-decoration: none; color: var(--encre); }
+.index-liste a strong { font-family: var(--serif); font-size: 1.15rem; display: block; }
+@media print { .actions, .palette, .fleches, .poignee { display: none; } .activite { break-inside: avoid; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div id="app">
+<p class="surtitre"><a href="../../#/matiere/tci">Techniques du commerce international</a> · révision interactive</p>
+<h1>Techniques du commerce international</h1>
+<p class="idee">Une page par chapitre : construire le processus, faire varier les paramètres, déclencher un incident, relier les acteurs, casser le mécanisme, compléter de mémoire. Aucun QCM.</p>
+<p class="small">Les pages fonctionnent hors ligne et sans compte. Ouvertes une fois ici avec une connexion, elles restent disponibles ; chaque page peut aussi être téléchargée.</p>
+<ol class="index-liste">
+<li><a href="./tci.operation.html"><span class="surtitre">Chapitre 1 · 4 activités</span><strong>L’opération d’import-export</strong><span class="small">Autour du vendeur et de l’acheteur, des intermédiaires gèrent trois flux décalés dans le temps : la marchandise, les documents, le paiement.</span></a></li>
+<li><a href="./tci.incoterms.html"><span class="surtitre">Chapitre 2 · 4 activités</span><strong>Incoterms® 2020</strong><span class="small">L’Incoterm fixe le point de livraison, donc le transfert des risques, et la répartition des frais, du dédouanement et des documents. Il ne règle ni la propriété ni le paiement.</span></a></li>
+<li><a href="./tci.transport.html"><span class="surtitre">Chapitre 3 · 4 activités</span><strong>Transport international</strong><span class="small">Le mode de transport est un arbitrage coût, délai, sécurité et nature de la marchandise ; chaque mode a son calcul de fret, son document et sa convention qui plafonne la responsabilité.</span></a></li>
+<li><a href="./tci.documents.html"><span class="surtitre">Chapitre 4 · 4 activités</span><strong>Documents du commerce international</strong><span class="small">Seul le connaissement négociable représente la marchandise ; tous les documents doivent être cohérents entre eux et avec le crédit documentaire.</span></a></li>
+<li><a href="./tci.paiement.html"><span class="surtitre">Chapitre 5 · 4 activités</span><strong>Paiements internationaux</strong><span class="small">La technique de paiement arbitre entre la sécurité du vendeur, le coût et l’attente de l’acheteur ; seul le crédit documentaire engage une banque à payer contre documents conformes.</span></a></li>
+<li><a href="./tci.change.html"><span class="surtitre">Chapitre 6 · 3 activités</span><strong>Risque de change</strong><span class="small">Une créance ou une dette en devise change de valeur en euros entre la facture et le paiement ; on la couvre à terme (flux certain), par option (flux incertain) ou par des techniques internes.</span></a></li>
+<li><a href="./tci.assurance.html"><span class="surtitre">Chapitre 7 · 4 activités</span><strong>Assurances</strong><span class="small">L’assurance « facultés » indemnise sur la valeur assurée, au-delà des plafonds du transporteur, à condition de prendre des réserves à temps ; l’assurance-crédit couvre l’impayé.</span></a></li>
+<li><a href="./tci.douane.html"><span class="surtitre">Chapitre 8 · 4 activités</span><strong>Douane</strong><span class="small">La taxation d’une importation dépend de trois éléments : l’espèce tarifaire (ce qu’est la marchandise), l’origine (d’où elle vient) et la valeur en douane (combien elle vaut).</span></a></li>
+<li><a href="./tci.intra-ue.html"><span class="surtitre">Chapitre 9 · 4 activités</span><strong>Échanges intracommunautaires</strong><span class="small">Entre États membres, pas de douane : la vente entre entreprises est exonérée chez le vendeur (livraison intracommunautaire) et la TVA est autoliquidée par l’acheteur dans son pays (acquisition intracommunautaire).</span></a></li>
+</ol>
+<p class="small"><a href="../../#/synthese/tci">Synthèse de la matière</a></p>
+</div>
+<script>
+// Met les chapitres en cache (service worker du site) pour un usage hors ligne.
+if (navigator.onLine && 'serviceWorker' in navigator) { ["./tci.operation.html","./tci.incoterms.html","./tci.transport.html","./tci.documents.html","./tci.paiement.html","./tci.change.html","./tci.assurance.html","./tci.douane.html","./tci.intra-ue.html"].forEach(function (u) { fetch(u).catch(function () {}); }); }
+</script>
+</body>
+</html>

@@ -22,6 +22,7 @@ export function Etudier() {
   const outils: { href: string; titre: string; texte: string; meta?: string }[] = [
     { href: '#/plan', titre: 'Plan de révision 14 jours', texte: 'Chaque jour : apprendre avec la synthèse, réciter sans regarder, revoir à J+1, J+3 et J+7.', meta: p.preferences.planDebut ? `jour ${jourDuPlan(p.preferences.planDebut)}` : 'à commencer' },
     { href: '#/syntheses', titre: 'Synthèses', texte: 'L’essentiel de chaque matière en 2 à 3 pages, avec questions de récitation et « par cœur ».', meta: `${index.syntheses.length} synthèses` },
+    ...(import.meta.env.PROD ? [{ href: './revision/tci/index.html', titre: 'Révision interactive · Commerce international', texte: 'Une page par chapitre : construire le processus, faire varier les paramètres, déclencher un incident, relier les acteurs. Sans QCM, hors ligne.', meta: '9 chapitres' }] : []),
     { href: '#/cahiers', titre: 'Exercices express à imprimer', texte: 'Un exercice d’application par chapitre, avec corrigé. Version complète disponible.', meta: `${index.cahiers.length} cahiers` },
     { href: '#/etudier/session', titre: 'Session de révision', texte: 'Choisissez une matière : questions, corrections, explications, renvois au cours et recommandation finale.' },
     { href: '#/entrainer', titre: 'QCM', texte: 'Séries par matière, chapitre ou difficulté, corrigées une à une.', meta: `${index.questions.length} questions` },

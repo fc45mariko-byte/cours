@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "index": "node scripts/build-index.mjs",
+    "index": "node scripts/build-index.mjs && node scripts/revision.mjs",
     "dev": "npm run index && vite",
     "build": "npm run index && tsc --noEmit && vite build && node scripts/publish.mjs",
     "test": "npm run index && vitest run",

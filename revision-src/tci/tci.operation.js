@@ -1,0 +1,86 @@
+window.CHAPITRE = {
+  id: 'tci.operation', matiere: 'Techniques du commerce international', matiereId: 'tci',
+  titre: 'L’opération d’import-export',
+  idee: 'Autour du vendeur et de l’acheteur, des intermédiaires gèrent trois flux décalés dans le temps : la marchandise, les documents, le paiement.',
+  activites: [
+    {
+      id: 'flux', type: 'schema', titre: 'Les trois flux d’une vente CFR payée par remise documentaire',
+      consigne: 'Un fabricant lyonnais vend des machines à un importateur de Casablanca, <strong>CFR Casablanca</strong>, paiement par <strong>remise documentaire D/P</strong>. Tracez qui envoie quoi à qui : marchandise, documents, argent (le paiement du fret compris).',
+      types: [{ id: 'm', label: 'Marchandise', couleur: '#2f7a55' }, { id: 'd', label: 'Documents', couleur: '#3f6fa8' }, { id: 'a', label: 'Argent', couleur: '#b58a33' }],
+      hauteur: 470,
+      noeuds: [
+        { id: 'v', label: 'Vendeur\n(exportateur)', x: 105, y: 70 }, { id: 'ac', label: 'Acheteur\n(importateur)', x: 495, y: 70 },
+        { id: 't', label: 'Transporteur\nmaritime', x: 300, y: 235 },
+        { id: 'bv', label: 'Banque du\nvendeur', x: 105, y: 400 }, { id: 'ba', label: 'Banque de\nl’acheteur', x: 495, y: 400 },
+      ],
+      liens: [
+        { de: 'v', a: 't', type: 'm', label: 'machines', si: 'Sans remise au transporteur, rien ne part.' },
+        { de: 't', a: 'ac', type: 'm', label: 'livraison', si: 'La marchandise n’arrive jamais à l’acheteur.' },
+        { de: 't', a: 'v', type: 'd', label: 'connaissement', si: 'Sans connaissement, le vendeur n’a aucun titre à remettre à sa banque.' },
+        { de: 'v', a: 't', type: 'a', label: 'fret (CFR)', si: 'En CFR le fret est à la charge du vendeur : sans paiement, pas de transport.' },
+        { de: 'v', a: 'bv', type: 'd', label: 'documents', si: 'La remise documentaire ne démarre pas.' },
+        { de: 'bv', a: 'ba', type: 'd', label: 'documents', si: 'Les documents ne parviennent pas dans le pays de l’acheteur.' },
+        { de: 'ba', a: 'ac', type: 'd', label: 'contre paiement', si: 'L’acheteur ne peut pas retirer la marchandise sans connaissement.' },
+        { de: 'ac', a: 'ba', type: 'a', label: 'paiement', si: 'Rien ne finance le vendeur.' },
+        { de: 'ba', a: 'bv', type: 'a', label: 'virement', si: 'L’argent reste dans le pays de l’acheteur.' },
+        { de: 'bv', a: 'v', type: 'a', label: 'crédit du compte', si: 'Le vendeur n’est jamais crédité.' },
+      ],
+      pourquoi: 'Les trois flux sont <strong>décalés</strong> : la marchandise voyage seule, les documents prennent le circuit bancaire, l’argent remonte en sens inverse. La remise D/P fait coïncider la remise du connaissement (qui permet de retirer la marchandise) et le paiement : c’est ce décalage que la technique de paiement organise. [Établi]',
+    },
+    {
+      id: 'offre', type: 'casser', titre: 'Retirez un élément de l’offre',
+      consigne: 'Une offre commerciale complète engage le vendeur et permet à l’acheteur de commander. Décochez un élément et regardez ce qui cesse de fonctionner.',
+      elements: [
+        { id: 'des', label: 'Désignation précise du produit', sansLui: 'l’acheteur ne sait pas exactement ce qu’il achète ; la facture et la douane n’ont pas de description de référence.' },
+        { id: 'prix', label: 'Prix et monnaie', sansLui: 'pas de prix ferme ; sans monnaie, on ne sait pas qui porte le risque de change.' },
+        { id: 'inco', label: 'Incoterm + lieu précis + « Incoterms® 2020 »', sansLui: 'on ignore où la marchandise est livrée, qui paie le transport et qui porte le risque.' },
+        { id: 'delai', label: 'Délai de livraison', sansLui: 'aucune date ne peut être exigée ; le retard n’est pas caractérisé.' },
+        { id: 'paie', label: 'Conditions de paiement', sansLui: 'ni date ni technique de paiement : le vendeur ne maîtrise pas son risque d’impayé.' },
+        { id: 'valid', label: 'Durée de validité', sansLui: 'le vendeur reste exposé à une acceptation tardive alors que ses coûts ou le change ont bougé.' },
+      ],
+      etapes: [
+        { label: 'L’acheteur compare et commande', requiert: ['des', 'prix', 'inco'] },
+        { label: 'La facture pro forma permet d’ouvrir un crédit documentaire', requiert: ['des', 'prix', 'inco', 'paie'] },
+        { label: 'Le transport est organisé par la bonne partie', requiert: ['inco'] },
+        { label: 'Le vendeur sait quand il sera payé', requiert: ['paie'] },
+        { label: 'Le retard de livraison est opposable', requiert: ['delai'] },
+        { label: 'Le prix est tenu sans risque excessif pour le vendeur', requiert: ['prix', 'valid'] },
+      ],
+      pourquoi: 'Chaque élément de l’offre alimente une étape différente : l’Incoterm conditionne le transport et le risque, la monnaie le change, les conditions de paiement le risque d’impayé. Une offre <strong>ferme</strong> peut engager le vendeur dès l’acceptation : la validité limite cet engagement dans le temps. [Établi ; portée exacte de l’engagement selon le droit applicable : simplifié pour le cours]',
+    },
+    {
+      id: 'intermediaires', type: 'chaine', titre: 'Commissionnaire ou transitaire : qui paie le sinistre ?',
+      consigne: 'Déclenchez un événement et suivez la chaîne des conséquences. Avant chaque étape, essayez de la prévoir.',
+      evenements: [
+        {
+          id: 'comm', label: 'Un sous-traitant du commissionnaire de transport perd une palette',
+          etapes: ['Le chargeur a confié l’organisation de bout en bout à un commissionnaire de transport, qui agit en son nom propre.', 'Le commissionnaire répond de plein droit de ses substitués : il n’a pas besoin d’avoir commis une faute.', 'Le chargeur se retourne directement contre le commissionnaire, sans chercher qui a perdu la palette.', 'Le commissionnaire indemnise (dans les limites des conventions de transport), puis exerce un recours contre son sous-traitant.'],
+          pourquoi: 'Le commissionnaire vend un <strong>résultat</strong> : il garantit l’ensemble de la chaîne qu’il a choisie. C’est ce qui justifie sa rémunération plus élevée. [Établi en droit français]',
+          eviter: 'rien, côté chargeur : c’est l’intérêt de passer par un commissionnaire. Mais l’indemnité reste plafonnée : une assurance facultés couvre l’écart.',
+        },
+        {
+          id: 'trans', label: 'Le même incident, mais l’entreprise a confié une simple opération à un transitaire',
+          etapes: ['Le transitaire a exécuté un mandat ponctuel (par exemple réserver un fret, passer la douane) ; il ne déplace pas la marchandise.', 'Il ne répond que de sa faute personnelle prouvée.', 'Le chargeur doit démontrer que la perte vient d’une faute du transitaire, sinon agir contre le transporteur.', 'Faute de preuve, le chargeur supporte la perte (ou son assureur).'],
+          pourquoi: 'Le transitaire est un <strong>mandataire</strong> : il exécute des instructions, il ne garantit pas le résultat. La charge de la preuve pèse sur le client. [Établi]',
+          eviter: 'choisir un commissionnaire pour une chaîne complexe, ou souscrire une assurance facultés.',
+        },
+        {
+          id: 'proforma', label: 'Le vendeur n’envoie pas de facture pro forma à un client qui doit ouvrir un crédit documentaire',
+          etapes: ['La banque de l’acheteur demande un document chiffré décrivant l’opération pour ouvrir le crédit (et, selon les pays, pour une licence d’importation ou une autorisation de change).', 'Sans pro forma, l’acheteur ne peut pas obtenir l’ouverture du crédit documentaire.', 'Sans crédit ouvert, le vendeur ne doit pas expédier : il n’a aucun engagement bancaire.', 'La commande est bloquée, ou le vendeur expédie à découvert et prend tout le risque.'],
+          pourquoi: 'La pro forma est une facture <strong>anticipée</strong>, sans valeur comptable, mais elle sert de base à toutes les démarches préalables de l’acheteur. [Établi]',
+          eviter: 'envoyer une pro forma reprenant exactement l’offre (désignation, prix, Incoterm, paiement, validité).',
+        },
+      ],
+    },
+    {
+      id: 'memoire', type: 'trous', titre: 'Reconstituez le cadre de l’opération',
+      consigne: 'Complétez de mémoire, sans revenir en arrière.',
+      boites: [
+        { titre: 'Les trois flux', contenu: ['Flux ', { r: ['physique', 'de marchandise', 'marchandise'] }, ' : la marchandise. Flux ', { r: ['documentaire', 'documents'] }, ' : documents commerciaux, de transport, d’assurance, de douane. Flux ', { r: ['financier', 'paiement'] }, ' : le paiement.'] },
+        { titre: 'Les intermédiaires', contenu: ['Le ', { r: ['commissionnaire de transport', 'commissionnaire'] }, ' répond de ses substitués ; le ', { r: ['transitaire'] }, ' ne répond que de sa faute prouvée.'] },
+        { titre: 'Les documents', contenu: ['La facture ', { r: ['pro forma', 'proforma'] }, ' est anticipée et non comptable. La facture ', { r: ['commerciale'] }, ' constate la vente. La ', { r: ['liste de colisage', 'packing list'] }, ' décrit les colis sans les prix.'] },
+      ],
+      pourquoi: 'Ces trois couples structurent tout le cours : trois flux décalés, deux régimes de responsabilité (résultat / faute prouvée), et des documents qui ont chacun une fonction (préparer, constater, décrire). [Établi]',
+    },
+  ],
+};

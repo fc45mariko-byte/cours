@@ -6,6 +6,14 @@ import { store } from '../core/store';
 import { Charge, Fil, Texte } from '../ui/communs';
 import { lib } from '../i18n';
 import type { MatiereCatalogue, Synthese as S } from '../types';
+import revision from '../generated/revision.json';
+
+const REVISION = revision as Record<string, { id: string; titre: string; activites: number }[]>;
+/** Page de révision interactive d'un chapitre (publiée à la racine du site). */
+export const pageRevision = (chapitre: string) => {
+  const m = chapitre.split('.')[0];
+  return REVISION[m]?.some((c) => c.id === chapitre) ? `./revision/${m}/${chapitre}.html` : null;
+};
 
 const pdf = (m: string) => `./imprimables/syntheses/${m}.pdf`;
 const cle = (chapitre: string) => `synth:${chapitre}`;
@@ -113,6 +121,7 @@ export function RenduSynthese({ s, reciter, chapitres, titreNiveau = 1 }: { s: S
                 </li>
               ))}</ol>
             </div>
+            {import.meta.env.PROD && pageRevision(c.chapitre) && <p class="ecran-seul small" lang="fr"><a href={pageRevision(c.chapitre)!}>Réviser en manipulant (sans QCM) →</a></p>}
             <AutoEval chapitre={c.chapitre} matiereId={m.id} />
           </section>
         ))}

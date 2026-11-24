@@ -1,3 +1,4 @@
+import { pageRevision } from './Synthese';
 import { index, LIBELLE_LANGUE, matiere } from '../data';
 import { useProgression } from '../hooks';
 import { Fil, Jauge, StatutPastille, STATUT_MATIERE } from '../ui/communs';
@@ -40,6 +41,7 @@ export function Matiere({ id }: { id: string }) {
         <div class="ligne" style={{ margin: '8px 0 0' }}>
           {index.syntheses.some((s) => s.matiere === m.id) && <a class="btn" href={`#/synthese/${m.id}`}>Synthèse</a>}
           {index.syntheses.some((s) => s.matiere === m.id) && <a class="btn secondaire" href={`#/synthese/${m.id}?reciter=1`}>Réciter</a>}
+          {import.meta.env.PROD && pageRevision(m.chapitres[0]?.id ?? '') && <a class="btn secondaire" href={`./revision/${m.id}/index.html`}>Révision interactive</a>}
           <a class="btn secondaire" href={`#/etudier/session?p=${m.id}`}>Session de révision</a>
           {index.cahiers.some((c) => c.matiere === m.id) && <a class="btn secondaire" href={`#/cahier/${m.id}`}>Exercices express</a>}
           <a class="btn secondaire" href={`#/progres/arbre/${m.id}`}>Arbre de compétences</a>
