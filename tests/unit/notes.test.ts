@@ -13,9 +13,9 @@ describe('notes estimées', () => {
     expect(e.note).toBeNull();
     expect(e.confiance).toBe('aucune');
   });
-  it('matière sans contenu (tourisme) : indisponible', () => {
-    const tou = index.matieres.find((m) => m.id === 'tou')!;
-    expect(estimerNote(tou, progressionVide(), T).indisponible).toBeTruthy();
+  it('matière sans contenu : indisponible', () => {
+    const absente = { ...index.matieres.find((m) => m.id === 'tou')!, completude: 'absente' as const, chapitres: [] };
+    expect(estimerNote(absente, progressionVide(), T).indisponible).toBeTruthy();
   });
   it('toutes les questions réussies plusieurs fois : note haute, bonne fiabilité', () => {
     const p = progressionVide();

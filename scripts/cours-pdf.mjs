@@ -3,13 +3,13 @@
 // exemples, confusions, vérification, sources), entraînement corrigé, par cœur et pièges, glossaire, bibliographie.
 // Couleurs sans noir ni aplats (économie d'encre noire). Usage : node scripts/cours-pdf.mjs [dossier de sortie] [matière…]
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [, , sortieArg, ...seulement] = process.argv;
-const SORTIE = sortieArg || join(RACINE, 'documents', 'cours');
+const SORTIE = resolve(sortieArg || join(RACINE, 'documents', 'cours'));
 const lire = (p) => JSON.parse(readFileSync(join(RACINE, p), 'utf8'));
 const catalogue = lire('content/catalogue.json');
 const SOURCES = new Map(lire('content/sources.json').map((s) => [s.id, s]));

@@ -1,0 +1,727 @@
+{
+ "chapitre": "tou.concepts",
+ "notions": [
+  {
+   "id": "tou.concepts.visiteur",
+   "titre": "Travellers, visitors, tourists and same-day visitors",
+   "niveau": "F",
+   "prerequis": [],
+   "connexes": [
+    "tou.concepts.environnement",
+    "tou.concepts.formes"
+   ],
+   "question": "A Belgian commuter crosses into France every day for work, a Spanish family spends a week in Nice, and a Swiss couple comes to Annecy for lunch: which of them count in tourism statistics, and as what?",
+   "definition": "A traveller is someone who moves between different geographic locations, for any purpose and any duration. A visitor is a traveller taking a trip to a main destination outside his/her usual environment, for less than a year, for any main purpose (business, leisure or other personal purpose) other than to be employed by a resident entity in the country or place visited. Tourism refers to the activity of visitors (IRTS 2008, paras 2.4 and 2.9).",
+   "explication": "Tourism is therefore a subset of travel, and visitors are a subset of travellers. Three filters turn a traveller into a visitor: the trip leaves the usual environment, it lasts less than a year, and its main purpose is not to be employed by a resident entity in the place visited. A visitor is then classified as a tourist (or overnight visitor) if the trip includes an overnight stay, and as a same-day visitor (or excursionist) otherwise (IRTS 2008, para. 2.13). Business trips count: a manager attending a trade fair abroad is a visitor, a seasonal worker hired by a local hotel is not.",
+   "fonctionnement": [
+    {
+     "type": "etapes",
+     "titre": "Classifying a traveller, step by step",
+     "etapes": [
+      "Does the person leave his/her usual environment? If not: traveller, not a visitor.",
+      "Does the trip last less than a year? If not: migration, not tourism.",
+      "Is the main purpose to be employed by a resident entity in the place visited? If yes: not a visitor.",
+      "Does the trip include an overnight stay? Yes: tourist (overnight visitor). No: same-day visitor (excursionist)."
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "Applying the filters",
+     "entetes": [
+      "Traveller",
+      "Visitor?",
+      "Category"
+     ],
+     "lignes": [
+      [
+       "Daily cross-border commuter",
+       "No (regular routine, paid employment)",
+       "Traveller only"
+      ],
+      [
+       "Family staying a week in Nice",
+       "Yes",
+       "Tourist (overnight visitor)"
+      ],
+      [
+       "Couple coming to Annecy for lunch",
+       "Yes",
+       "Same-day visitor"
+      ],
+      [
+       "Manager at a trade fair for 2 nights",
+       "Yes (business purpose)",
+       "Tourist"
+      ],
+      [
+       "Seasonal worker hired by a ski resort",
+       "No (employed by a resident entity)",
+       "Traveller only"
+      ]
+     ]
+    }
+   ],
+   "termes": [
+    {
+     "fr": "Visiteur",
+     "en": "visitor",
+     "es": "visitante",
+     "definition": "Traveller on a trip outside the usual environment, for less than a year, not to be employed by a resident entity in the place visited."
+    },
+    {
+     "fr": "Touriste (visiteur qui passe la nuit)",
+     "en": "tourist (overnight visitor)",
+     "es": "turista (visitante que pernocta)",
+     "definition": "Visitor whose trip includes an overnight stay."
+    },
+    {
+     "fr": "Excursionniste (visiteur de la journée)",
+     "en": "same-day visitor (excursionist)",
+     "es": "excursionista (visitante del día)",
+     "definition": "Visitor whose trip does not include an overnight stay."
+    }
+   ],
+   "exemple": {
+    "fictif": true,
+    "texte": "A cruise ship docks in Marseille for one day: its 3,000 passengers who go ashore are same-day visitors for France, even though they sleep on board every night of their cruise."
+   },
+   "contreExemple": "An Erasmus student who spends ten months studying in Seville is a visitor (education and training, less than a year); a student who stays two full academic years is not, because the stay lasts more than a year.",
+   "confusions": [
+    {
+     "a": "Tourist",
+     "b": "Visitor",
+     "explication": "Every tourist is a visitor, but not every visitor is a tourist: same-day visitors are visitors who do not stay overnight."
+    },
+    {
+     "a": "Business trip",
+     "b": "Employment in the place visited",
+     "explication": "Business travellers paid by an employer at home are visitors; people hired by a local employer in the place visited are not."
+    }
+   ],
+   "verification": [
+    "Why is a seasonal worker hired by a hotel in Spain not counted as a visitor?",
+    "What single criterion separates a tourist from a same-day visitor?"
+   ],
+   "sources": [
+    "src.irts-2008"
+   ],
+   "verifieLe": "2026-12-05"
+  },
+  {
+   "id": "tou.concepts.environnement",
+   "titre": "The usual environment",
+   "niveau": "F",
+   "prerequis": [
+    "tou.concepts.visiteur"
+   ],
+   "connexes": [
+    "tou.concepts.mesure"
+   ],
+   "question": "Why is a weekly trip to a supermarket 30 km away not tourism, while a one-off visit to a museum 30 km away can be?",
+   "definition": "The usual environment of an individual is the geographical area (though not necessarily a contiguous one) within which an individual conducts his/her regular life routines (IRTS 2008, para. 2.21).",
+   "explication": "The concept exists to exclude from visitors those travellers commuting regularly between their place of usual residence and their place of work or study, or frequently visiting places within their current life routine, such as the homes of friends or relatives, shopping centres or health facilities (IRTS 2008, para. 2.23). Countries apply it with practical criteria such as the frequency of the trip, its duration, the crossing of administrative or national borders and the distance from the place of usual residence; the thresholds are national choices, so comparisons between countries must be read with care.",
+   "fonctionnement": [
+    {
+     "type": "liste",
+     "titre": "Criteria commonly used to delimit the usual environment",
+     "items": [
+      "Frequency: routine, regular trips are excluded",
+      "Duration of the trip",
+      "Crossing of an administrative or national border",
+      "Distance from the place of usual residence"
+     ]
+    },
+    {
+     "type": "attention",
+     "texte": "A vacation home is a special case: trips to it are usually tourism trips, provided they are not so frequent and long that it becomes the principal dwelling (IRTS 2008, paras 2.27-2.28)."
+    }
+   ],
+   "termes": [
+    {
+     "fr": "Environnement habituel",
+     "en": "usual environment",
+     "es": "entorno habitual",
+     "definition": "Area within which a person conducts his/her regular life routines."
+    },
+    {
+     "fr": "Résidence secondaire",
+     "en": "vacation home (second home)",
+     "es": "segunda residencia",
+     "definition": "Secondary dwelling visited mostly for recreation or leisure."
+    }
+   ],
+   "exemple": {
+    "fictif": true,
+    "texte": "Léa lives in Orléans and goes to Tours every Thursday for a language class: Tours is part of her usual environment. When she goes to Tours once to visit the Château de Villandry nearby, her trip can be counted as tourism."
+   },
+   "confusions": [
+    {
+     "a": "Usual environment",
+     "b": "Place of residence",
+     "explication": "The usual environment is wider than the home: it includes the places a person visits as part of his/her regular routine, even far away."
+    }
+   ],
+   "verification": [
+    "Give two places, other than home and work, that can belong to someone's usual environment.",
+    "Why do the thresholds used for the usual environment make international comparisons difficult?"
+   ],
+   "sources": [
+    "src.irts-2008"
+   ],
+   "verifieLe": "2026-12-05"
+  },
+  {
+   "id": "tou.concepts.formes",
+   "titre": "Forms of tourism: domestic, inbound, outbound, internal, national, international",
+   "niveau": "F",
+   "prerequis": [
+    "tou.concepts.visiteur"
+   ],
+   "connexes": [
+    "tou.economie.balance"
+   ],
+   "question": "From France's point of view, how should we label a German visiting Paris, a Parisian visiting Lyon and a Parisian visiting Rome?",
+   "definition": "In relation to a country of reference, there are three basic forms of tourism: domestic tourism (activities of a resident visitor within the country of reference), inbound tourism (activities of a non-resident visitor within the country of reference) and outbound tourism (activities of a resident visitor outside the country of reference) (IRTS 2008, para. 2.39).",
+   "explication": "The three basic forms combine into three aggregates: internal tourism = domestic + inbound (everything that happens inside the country); national tourism = domestic + outbound (everything residents do, at home and abroad); international tourism = inbound + outbound (IRTS 2008, para. 2.40). The classification depends on the country of residence of the visitor, not on his/her nationality: a French citizen living in London who visits Paris is an inbound visitor for France.",
+   "fonctionnement": [
+    {
+     "type": "tableau",
+     "titre": "The three basic forms and their combinations (country of reference: France)",
+     "entetes": [
+      "Form",
+      "Who and where",
+      "Example"
+     ],
+     "lignes": [
+      [
+       "Domestic",
+       "Residents of France travelling within France",
+       "A Parisian visiting Lyon"
+      ],
+      [
+       "Inbound",
+       "Non-residents travelling within France",
+       "A German visiting Paris"
+      ],
+      [
+       "Outbound",
+       "Residents of France travelling abroad",
+       "A Parisian visiting Rome"
+      ],
+      [
+       "Internal = domestic + inbound",
+       "All visitors inside France",
+       "Parisian in Lyon + German in Paris"
+      ],
+      [
+       "National = domestic + outbound",
+       "All trips by residents of France",
+       "Parisian in Lyon + Parisian in Rome"
+      ],
+      [
+       "International = inbound + outbound",
+       "Trips crossing France's borders",
+       "German in Paris + Parisian in Rome"
+      ]
+     ]
+    },
+    {
+     "type": "formule",
+     "titre": "Memory aid",
+     "formule": "Internal = Domestic + Inbound ; National = Domestic + Outbound ; International = Inbound + Outbound",
+     "legende": "Internal looks at the territory, national at the residents, international at the border."
+    }
+   ],
+   "termes": [
+    {
+     "fr": "Tourisme interne",
+     "en": "domestic tourism",
+     "es": "turismo interno",
+     "definition": "Resident visitors travelling within their country of residence."
+    },
+    {
+     "fr": "Tourisme récepteur",
+     "en": "inbound tourism",
+     "es": "turismo receptor",
+     "definition": "Non-resident visitors travelling within the country of reference."
+    },
+    {
+     "fr": "Tourisme émetteur",
+     "en": "outbound tourism",
+     "es": "turismo emisor",
+     "definition": "Resident visitors travelling outside the country of reference."
+    },
+    {
+     "fr": "Tourisme intérieur",
+     "en": "internal tourism",
+     "es": "turismo interior",
+     "definition": "Domestic plus inbound tourism.",
+     "distinction": "Beware: in French, « tourisme interne » translates domestic tourism, « tourisme intérieur » translates internal tourism."
+    },
+    {
+     "fr": "Tourisme national",
+     "en": "national tourism",
+     "es": "turismo nacional",
+     "definition": "Domestic plus outbound tourism."
+    }
+   ],
+   "exemple": {
+    "fictif": true,
+    "texte": "A British retiree who has lived in Spain for ten years spends a week in Seville: for Spain this is domestic tourism, because the classification follows residence, not nationality."
+   },
+   "confusions": [
+    {
+     "a": "Internal tourism",
+     "b": "Domestic tourism",
+     "explication": "Domestic tourism covers residents only; internal tourism adds inbound visitors, i.e. everything that happens on the territory."
+    },
+    {
+     "a": "Nationality",
+     "b": "Country of residence",
+     "explication": "Tourism statistics classify visitors by country of residence; nationality is irrelevant."
+    }
+   ],
+   "verification": [
+    "Which two basic forms make up international tourism?",
+    "A French citizen living in Montreal visits Bordeaux: which form of tourism is it for France?"
+   ],
+   "sources": [
+    "src.irts-2008"
+   ],
+   "verifieLe": "2026-12-05"
+  },
+  {
+   "id": "tou.concepts.motifs",
+   "titre": "Main purposes of tourism trips",
+   "niveau": "F",
+   "prerequis": [
+    "tou.concepts.visiteur"
+   ],
+   "connexes": [
+    "tou.systeme.acteurs"
+   ],
+   "question": "A visitor attends a conference in Barcelona and adds two days on the beach: is this a business trip or a holiday?",
+   "definition": "The main purpose of a tourism trip is the purpose in the absence of which the trip would not have taken place. International recommendations group purposes into personal purposes and business and professional purposes (IRTS 2008, chapter 3).",
+   "explication": "Personal purposes are divided into: holidays, leisure and recreation; visiting friends and relatives; education and training; health and medical care; religion and pilgrimages; shopping; transit; and other. Business and professional purposes cover, for example, attending meetings, conferences, trade fairs or exhibitions. Each trip has one main purpose only, even if visitors do several things: in the example, the conference is the reason for the trip, so the main purpose is business and professional.",
+   "fonctionnement": [
+    {
+     "type": "tableau",
+     "titre": "Classification of main purposes (IRTS 2008)",
+     "entetes": [
+      "Group",
+      "Main purpose"
+     ],
+     "lignes": [
+      [
+       "1. Personal",
+       "1.1 Holidays, leisure and recreation"
+      ],
+      [
+       "1. Personal",
+       "1.2 Visiting friends and relatives"
+      ],
+      [
+       "1. Personal",
+       "1.3 Education and training"
+      ],
+      [
+       "1. Personal",
+       "1.4 Health and medical care"
+      ],
+      [
+       "1. Personal",
+       "1.5 Religion / pilgrimages"
+      ],
+      [
+       "1. Personal",
+       "1.6 Shopping"
+      ],
+      [
+       "1. Personal",
+       "1.7 Transit"
+      ],
+      [
+       "1. Personal",
+       "1.8 Other"
+      ],
+      [
+       "2. Business and professional",
+       "Meetings, conferences, fairs, missions…"
+      ]
+     ]
+    }
+   ],
+   "termes": [
+    {
+     "fr": "Motif principal du voyage",
+     "en": "main purpose of a trip",
+     "es": "motivo principal del viaje",
+     "definition": "Purpose without which the trip would not have taken place."
+    },
+    {
+     "fr": "Visite à la famille et aux amis",
+     "en": "visiting friends and relatives (VFR)",
+     "es": "visita a familiares y amigos",
+     "definition": "Personal purpose of a trip to see relatives or friends."
+    },
+    {
+     "fr": "Tourisme d'affaires",
+     "en": "business tourism",
+     "es": "turismo de negocios",
+     "definition": "Trips for business and professional purposes, including meetings, incentives, conferences and exhibitions."
+    }
+   ],
+   "exemple": {
+    "fictif": true,
+    "texte": "Ana flies from Madrid to Lourdes with her parish: the main purpose of her trip is religion / pilgrimage, even if she also visits the Pyrenees."
+   },
+   "confusions": [
+    {
+     "a": "Main purpose",
+     "b": "Activities during the trip",
+     "explication": "A trip has one main purpose but can include many activities; statistics classify the trip by its main purpose."
+    }
+   ],
+   "verification": [
+    "Name four personal purposes other than holidays.",
+    "Why is a student on a six-month exchange a visitor?"
+   ],
+   "sources": [
+    "src.irts-2008"
+   ],
+   "verifieLe": "2026-12-05"
+  },
+  {
+   "id": "tou.concepts.mesure",
+   "titre": "Measuring tourism: arrivals, overnight stays, expenditure",
+   "niveau": "A",
+   "prerequis": [
+    "tou.concepts.formes"
+   ],
+   "connexes": [
+    "tou.flux.monde",
+    "tou.economie.balance"
+   ],
+   "question": "If one tourist visits France, Italy and Spain on the same trip, how many international tourist arrivals does that make worldwide?",
+   "definition": "Tourism is measured through flows of visitors (trips, arrivals, overnight stays) and through tourism expenditure, which is the amount paid for the acquisition of consumption goods and services, as well as valuables, for own use or to give away, for and during tourism trips (IRTS 2008, para. 4.2).",
+   "explication": "International tourist arrivals count arrivals of overnight visitors at the border of each destination country, not people: the tourist visiting three countries makes three arrivals. Overnight stays (nights) measure the length of stays, and expenditure measures the economic weight. A Tourism Satellite Account (TSA) links these data to the national accounts, so that the contribution of tourism to the economy can be compared with other sectors.",
+   "fonctionnement": [
+    {
+     "type": "liste",
+     "titre": "Main indicators",
+     "items": [
+      "International tourist arrivals (overnight visitors at the border)",
+      "Number of trips and of overnight stays (nights)",
+      "Average length of stay = nights ÷ arrivals",
+      "Tourism expenditure and international tourism receipts",
+      "Tourism direct contribution to GDP and employment (Tourism Satellite Account)"
+     ]
+    },
+    {
+     "type": "formule",
+     "titre": "Average length of stay",
+     "formule": "Average length of stay = number of nights ÷ number of arrivals",
+     "legende": "Example: 700 nights for 100 arrivals = 7 nights on average."
+    }
+   ],
+   "termes": [
+    {
+     "fr": "Arrivées de touristes internationaux",
+     "en": "international tourist arrivals",
+     "es": "llegadas de turistas internacionales",
+     "definition": "Arrivals of non-resident overnight visitors in a country; one person can generate several arrivals."
+    },
+    {
+     "fr": "Nuitée",
+     "en": "overnight stay (night)",
+     "es": "pernoctación",
+     "definition": "One night spent by one visitor in accommodation."
+    },
+    {
+     "fr": "Compte satellite du tourisme",
+     "en": "Tourism Satellite Account (TSA)",
+     "es": "cuenta satélite de turismo",
+     "definition": "Statistical framework that measures the economic contribution of tourism consistently with the national accounts."
+    }
+   ],
+   "exemple": {
+    "fictif": true,
+    "texte": "A destination records 2 million arrivals and 9 million nights: the average length of stay is 9 ÷ 2 = 4.5 nights."
+   },
+   "confusions": [
+    {
+     "a": "Arrivals",
+     "b": "Tourists",
+     "explication": "Arrivals count entries into a country: a single tourist touring several countries is counted once in each."
+    }
+   ],
+   "verification": [
+    "Why can world arrivals exceed the number of people who travelled abroad?",
+    "What does a Tourism Satellite Account add to simple arrival counts?"
+   ],
+   "sources": [
+    "src.irts-2008"
+   ],
+   "verifieLe": "2026-12-05"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q.tou.concepts.001",
+   "notion": "tou.concepts.visiteur",
+   "format": "unique",
+   "niveau": 1,
+   "competence": "classer",
+   "enonce": "A Swiss couple drives to Annecy for lunch and goes home in the afternoon. For France they are:",
+   "choix": [
+    {
+     "id": "a",
+     "texte": "Same-day visitors",
+     "correct": true,
+     "explication": "They are visitors with no overnight stay."
+    },
+    {
+     "id": "b",
+     "texte": "Tourists",
+     "correct": false,
+     "explication": "A tourist stays at least one night."
+    },
+    {
+     "id": "c",
+     "texte": "Not visitors",
+     "correct": false,
+     "explication": "They leave their usual environment, for less than a year, for leisure: they are visitors."
+    },
+    {
+     "id": "d",
+     "texte": "Domestic visitors",
+     "correct": false,
+     "explication": "They live in Switzerland: for France this is inbound tourism."
+    }
+   ]
+  },
+  {
+   "id": "q.tou.concepts.002",
+   "notion": "tou.concepts.visiteur",
+   "format": "unique",
+   "niveau": 2,
+   "competence": "classer",
+   "enonce": "Which of these travellers is NOT a visitor?",
+   "choix": [
+    {
+     "id": "a",
+     "texte": "A seasonal worker hired by a hotel in the Alps",
+     "correct": true,
+     "explication": "Being employed by a resident entity in the place visited excludes the traveller from visitors."
+    },
+    {
+     "id": "b",
+     "texte": "A manager attending a trade fair in Milan",
+     "correct": false,
+     "explication": "Business and professional trips are tourism trips."
+    },
+    {
+     "id": "c",
+     "texte": "A student on a five-month exchange",
+     "correct": false,
+     "explication": "Education and training for less than a year is a tourism purpose."
+    },
+    {
+     "id": "d",
+     "texte": "A pilgrim walking to Santiago",
+     "correct": false,
+     "explication": "Religion and pilgrimages are a personal purpose of tourism trips."
+    }
+   ]
+  },
+  {
+   "id": "q.tou.concepts.003",
+   "notion": "tou.concepts.formes",
+   "format": "unique",
+   "niveau": 1,
+   "competence": "definir",
+   "enonce": "Internal tourism is made of:",
+   "choix": [
+    {
+     "id": "a",
+     "texte": "Domestic tourism + inbound tourism",
+     "correct": true,
+     "explication": "Internal tourism covers everything that happens on the territory of the country."
+    },
+    {
+     "id": "b",
+     "texte": "Domestic tourism + outbound tourism",
+     "correct": false,
+     "explication": "That is national tourism."
+    },
+    {
+     "id": "c",
+     "texte": "Inbound tourism + outbound tourism",
+     "correct": false,
+     "explication": "That is international tourism."
+    },
+    {
+     "id": "d",
+     "texte": "Domestic tourism only",
+     "correct": false,
+     "explication": "Domestic tourism is only one component of internal tourism."
+    }
+   ]
+  },
+  {
+   "id": "q.tou.concepts.004",
+   "notion": "tou.concepts.formes",
+   "format": "unique",
+   "niveau": 2,
+   "competence": "appliquer",
+   "enonce": "A French citizen who has lived in London for five years visits Paris. For France, this is:",
+   "choix": [
+    {
+     "id": "a",
+     "texte": "Inbound tourism",
+     "correct": true,
+     "explication": "Classification follows the country of residence (United Kingdom), not nationality."
+    },
+    {
+     "id": "b",
+     "texte": "Domestic tourism",
+     "correct": false,
+     "explication": "She is not a resident of France."
+    },
+    {
+     "id": "c",
+     "texte": "Outbound tourism",
+     "correct": false,
+     "explication": "Outbound tourism is residents of France travelling abroad."
+    },
+    {
+     "id": "d",
+     "texte": "Not tourism",
+     "correct": false,
+     "explication": "Paris is outside her usual environment: she is a visitor."
+    }
+   ]
+  },
+  {
+   "id": "q.tou.concepts.005",
+   "notion": "tou.concepts.mesure",
+   "format": "unique",
+   "niveau": 2,
+   "competence": "calculer",
+   "enonce": "A destination records 50,000 arrivals and 200,000 nights. The average length of stay is:",
+   "choix": [
+    {
+     "id": "a",
+     "texte": "4 nights",
+     "correct": true,
+     "explication": "200,000 ÷ 50,000 = 4."
+    },
+    {
+     "id": "b",
+     "texte": "0.25 night",
+     "correct": false,
+     "explication": "The ratio has been inverted: nights are divided by arrivals."
+    },
+    {
+     "id": "c",
+     "texte": "250,000 nights",
+     "correct": false,
+     "explication": "Adding arrivals and nights has no meaning."
+    },
+    {
+     "id": "d",
+     "texte": "40 nights",
+     "correct": false,
+     "explication": "Calculation error: 200,000 ÷ 50,000 = 4."
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "f.tou.concepts.001",
+   "notions": [
+    "tou.concepts.visiteur",
+    "tou.concepts.environnement"
+   ],
+   "question": "Define a visitor and explain the difference between a tourist and a same-day visitor.",
+   "reponse": "A visitor is a traveller taking a trip to a main destination outside his/her usual environment, for less than a year, for any main purpose other than to be employed by a resident entity in the place visited. A tourist (overnight visitor) stays at least one night; a same-day visitor (excursionist) does not.",
+   "indispensables": [
+    "Outside the usual environment",
+    "Less than a year",
+    "Not employed by a resident entity",
+    "Overnight stay criterion"
+   ],
+   "erreurs": [
+    "Excluding business trips"
+   ]
+  },
+  {
+   "id": "f.tou.concepts.002",
+   "notions": [
+    "tou.concepts.formes"
+   ],
+   "question": "List the three basic forms of tourism and the three combined forms.",
+   "reponse": "Basic forms: domestic (residents inside the country), inbound (non-residents inside the country), outbound (residents abroad). Combined forms: internal = domestic + inbound; national = domestic + outbound; international = inbound + outbound.",
+   "indispensables": [
+    "Domestic, inbound, outbound",
+    "Internal = domestic + inbound",
+    "National = domestic + outbound",
+    "International = inbound + outbound"
+   ]
+  }
+ ],
+ "exercices": [
+  {
+   "id": "e.tou.concepts.01",
+   "notions": [
+    "tou.concepts.visiteur",
+    "tou.concepts.formes",
+    "tou.concepts.motifs"
+   ],
+   "type": "analyse",
+   "niveau": 2,
+   "fictif": true,
+   "titre": "Classify the travellers",
+   "enonce": "Country of reference: France. (1) A Belgian engineer commutes every day to Lille. (2) A Japanese couple spends ten days touring Paris and the Loire Valley. (3) A Lyon family spends a week in Corsica. (4) A Toulouse sales manager attends a two-day fair in Munich. (5) A Spanish couple crosses the border to have lunch in Perpignan.",
+   "questions": [
+    {
+     "id": "1",
+     "consigne": "For each traveller, say whether he/she is a visitor, and if so whether a tourist or a same-day visitor.",
+     "reponse": {
+      "type": "libre",
+      "criteres": [
+       "(1) not a visitor: regular commute within the usual environment, for work",
+       "(2), (3), (4) tourists: overnight stays",
+       "(5) same-day visitors: no overnight stay"
+      ],
+      "corrige": "(1) Traveller but not a visitor. (2) Tourists. (3) Tourists. (4) Tourist (business trips count). (5) Same-day visitors."
+     },
+     "correction": [
+      "The commuter stays within his usual environment and travels to work: he is not a visitor.",
+      "Cases 2, 3 and 4 include overnight stays: tourists, whatever the purpose.",
+      "Case 5 has no overnight stay: same-day visitors."
+     ]
+    },
+    {
+     "id": "2",
+     "consigne": "For each visitor, give the form of tourism for France and the main purpose of the trip.",
+     "reponse": {
+      "type": "libre",
+      "criteres": [
+       "(2) inbound, holidays",
+       "(3) domestic, holidays",
+       "(4) outbound, business and professional",
+       "(5) inbound, holidays/leisure (or shopping)"
+      ],
+      "corrige": "(2) Inbound tourism, holidays and leisure. (3) Domestic tourism, holidays and leisure. (4) Outbound tourism, business and professional. (5) Inbound tourism, leisure (or shopping)."
+     },
+     "correction": [
+      "Residents of France travelling inside France: domestic; residents travelling abroad: outbound; non-residents in France: inbound.",
+      "The main purpose is the reason without which the trip would not take place: the fair for the sales manager."
+     ]
+    }
+   ]
+  }
+ ]
+}

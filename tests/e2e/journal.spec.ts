@@ -117,11 +117,11 @@ test('lecteur : chapitre terminé et position de lecture conservés', async ({ p
   expect(Object.keys(p.xp)).toContain('chap:tci.incoterms');
 });
 
-test('matière absente : signalée, sans contenu inventé', async ({ page }) => {
+test('matière provisoire : rédigée à partir de sources publiques et signalée comme telle', async ({ page }) => {
   await page.goto('/#/matiere/tou');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Introduction au tourisme international');
-  await expect(page.getByText('Contenu absent.')).toBeVisible();
-  await expect(page.locator('ol.sommaire-chap li')).toHaveCount(0);
+  await expect(page.getByText(/Cours provisoire rédigé en anglais à partir de sources officielles/)).toBeVisible();
+  await expect(page.locator('ol.sommaire-chap > li')).toHaveCount(5);
 });
 
 test('progression : XP gagnée une seule fois, conservée après rechargement', async ({ page }) => {

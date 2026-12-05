@@ -1,0 +1,400 @@
+{
+ "chapitre": "tou.durable",
+ "notions": [
+  {
+   "id": "tou.durable.definition",
+   "titre": "Sustainable tourism",
+   "niveau": "F",
+   "prerequis": [
+    "tou.systeme.leiper"
+   ],
+   "connexes": [
+    "tou.durable.surtourisme",
+    "tou.economie.multiplicateur"
+   ],
+   "question": "Can a destination welcome more and more visitors without damaging its environment and the lives of its residents?",
+   "definition": "Sustainable tourism is tourism that takes full account of its current and future economic, social and environmental impacts, addressing the needs of visitors, the industry, the environment and host communities (UNEP and UNWTO, 2005).",
+   "explication": "Sustainable tourism is not a niche product (such as ecotourism) but a principle that applies to all forms of tourism, including mass tourism. It balances three dimensions: environmental (resources, biodiversity, emissions), socio-cultural (respect for host communities and their heritage) and economic (long-term viability and fair distribution of benefits). Transport, and especially air travel, accounts for a large share of tourism's greenhouse-gas emissions, which makes climate a central issue for long-haul international tourism.",
+   "fonctionnement": [
+    {
+     "type": "tableau",
+     "titre": "Three dimensions of sustainability in tourism",
+     "entetes": [
+      "Dimension",
+      "Objective",
+      "Examples of measures"
+     ],
+     "lignes": [
+      [
+       "Environmental",
+       "Use resources optimally, protect natural heritage and biodiversity",
+       "Water and energy savings, protected areas, low-carbon transport"
+      ],
+      [
+       "Socio-cultural",
+       "Respect host communities, their culture and heritage",
+       "Visitor codes of conduct, involvement of residents"
+      ],
+      [
+       "Economic",
+       "Long-term viability and fair distribution of benefits",
+       "Local employment, local sourcing, year-round activity"
+      ]
+     ]
+    }
+   ],
+   "termes": [
+    {
+     "fr": "Tourisme durable",
+     "en": "sustainable tourism",
+     "es": "turismo sostenible",
+     "definition": "Tourism that takes full account of its economic, social and environmental impacts, now and in the future."
+    },
+    {
+     "fr": "Écotourisme",
+     "en": "ecotourism",
+     "es": "ecoturismo",
+     "definition": "Nature-based tourism aimed at observing and appreciating nature and local cultures.",
+     "distinction": "Ecotourism is a type of product; sustainability is a principle for all tourism."
+    },
+    {
+     "fr": "Communauté d'accueil",
+     "en": "host community",
+     "es": "comunidad anfitriona",
+     "definition": "Residents of a destination."
+    }
+   ],
+   "exemple": {
+    "fictif": true,
+    "texte": "A mountain resort replaces snow cannons with summer hiking and cycling offers, recruits staff all year round and runs shuttle buses from the railway station: it acts on the environmental, economic and social dimensions at once."
+   },
+   "confusions": [
+    {
+     "a": "Sustainable tourism",
+     "b": "Ecotourism",
+     "explication": "Sustainable tourism is a principle for every form of tourism; ecotourism is one nature-based product."
+    }
+   ],
+   "verification": [
+    "Quote the definition of sustainable tourism.",
+    "Why is air transport central to the sustainability of international tourism?"
+   ],
+   "sources": [
+    "src.unep-unwto-2005"
+   ],
+   "verifieLe": "2026-12-05"
+  },
+  {
+   "id": "tou.durable.surtourisme",
+   "titre": "Overtourism and residents' attitudes (Doxey's Irridex)",
+   "niveau": "F",
+   "prerequis": [
+    "tou.durable.definition"
+   ],
+   "connexes": [
+    "tou.durable.cycle",
+    "tou.flux.france"
+   ],
+   "question": "Why do some residents of Barcelona, Venice or Amsterdam protest against tourists who bring money to their city?",
+   "definition": "Overtourism refers to the impact of tourism on a destination, or parts of it, that excessively and negatively influences the perceived quality of life of residents and/or the quality of visitors' experiences (UNWTO, 2018). Doxey's Irridex (1975) describes how residents' attitudes towards tourists change as tourism grows: euphoria, apathy, annoyance (irritation) and antagonism.",
+   "explication": "Overtourism is not only a question of numbers: it depends on concentration in time (peak season, cruise days) and space (a few streets or sites), and on how benefits and costs are shared. Typical effects are crowding, rising rents and the conversion of housing into holiday rentals, the disappearance of local shops, noise and pressure on infrastructure. Destinations respond with flow management: booking systems for major sites, spreading visitors over time and space, regulating holiday rentals, limiting cruise ships, or charging day visitors, as Venice did from 2024 with an access fee on peak days.",
+   "fonctionnement": [
+    {
+     "type": "tableau",
+     "titre": "Doxey's Irridex (1975)",
+     "entetes": [
+      "Stage",
+      "Residents' attitude"
+     ],
+     "lignes": [
+      [
+       "Euphoria",
+       "Visitors are welcome; few controls"
+      ],
+      [
+       "Apathy",
+       "Visitors are taken for granted; relations become commercial"
+      ],
+      [
+       "Annoyance",
+       "Saturation; residents worry about the costs of tourism"
+      ],
+      [
+       "Antagonism",
+       "Open hostility; visitors are blamed for problems"
+      ]
+     ]
+    },
+    {
+     "type": "liste",
+     "titre": "Tools to manage visitor flows",
+     "items": [
+      "Booking or time slots for major sites",
+      "Spreading visitors in time (off-season) and space (less-known places)",
+      "Regulation of short-term holiday rentals",
+      "Limits on cruise ships and coaches",
+      "Entry or access fees for day visitors"
+     ]
+    }
+   ],
+   "termes": [
+    {
+     "fr": "Surtourisme",
+     "en": "overtourism",
+     "es": "sobreturismo (masificación turística)",
+     "definition": "Excessive negative impact of tourism on residents' quality of life and/or visitors' experience."
+    },
+    {
+     "fr": "Capacité de charge",
+     "en": "carrying capacity",
+     "es": "capacidad de carga",
+     "definition": "Maximum use a destination can sustain without unacceptable damage to its environment, residents or visitors' experience."
+    },
+    {
+     "fr": "Gestion des flux",
+     "en": "visitor flow management",
+     "es": "gestión de flujos",
+     "definition": "Measures that spread or limit visitors in time and space."
+    }
+   ],
+   "exemple": {
+    "fictif": false,
+    "texte": "In 2024, Venice introduced an access fee for day visitors on peak days to reduce crowding in the historic centre.",
+    "source": "Comune di Venezia, access fee (contributo di accesso), 2024"
+   },
+   "confusions": [
+    {
+     "a": "Overtourism",
+     "b": "High number of tourists",
+     "explication": "Overtourism depends on concentration and on residents' and visitors' perceptions, not only on totals."
+    }
+   ],
+   "verification": [
+    "List the four stages of Doxey's Irridex.",
+    "Give three tools used to manage visitor flows."
+   ],
+   "sources": [
+    "src.unwto-2018-overtourism",
+    "src.doxey-1975"
+   ],
+   "verifieLe": "2026-12-05"
+  },
+  {
+   "id": "tou.durable.cycle",
+   "titre": "The life cycle of a destination (Butler's model)",
+   "niveau": "A",
+   "prerequis": [
+    "tou.durable.surtourisme"
+   ],
+   "connexes": [
+    "tou.flux.histoire"
+   ],
+   "question": "Why do some seaside resorts that were fashionable in the 1970s now struggle, while others reinvent themselves?",
+   "definition": "Butler's Tourism Area Life Cycle (1980) suggests that destinations go through successive stages: exploration, involvement, development, consolidation and stagnation, followed either by decline or by rejuvenation.",
+   "explication": "In the early stages, a few visitors discover a place with little tourism infrastructure; then local actors and later outside investors develop facilities and marketing; growth slows as the destination reaches its capacity; at stagnation, the destination's image ages and problems accumulate. What happens next depends on choices: without renewal, decline; with new products, markets or investments, rejuvenation. The model is a framework for thinking, not a law: destinations do not all follow the same path or pace. [Debated: predictive value of the model]",
+   "fonctionnement": [
+    {
+     "type": "etapes",
+     "titre": "Stages of Butler's cycle",
+     "etapes": [
+      "Exploration: few visitors, no specific facilities",
+      "Involvement: local residents start providing services",
+      "Development: rapid growth, outside investment, heavy marketing",
+      "Consolidation: growth slows, tourism dominates the local economy",
+      "Stagnation: capacity reached, image ageing, social and environmental problems",
+      "Decline or rejuvenation, depending on the strategy adopted"
+     ]
+    }
+   ],
+   "termes": [
+    {
+     "fr": "Cycle de vie d'une destination",
+     "en": "tourism area life cycle (TALC)",
+     "es": "ciclo de vida del destino",
+     "definition": "Model of the successive stages of a destination's development (Butler, 1980)."
+    },
+    {
+     "fr": "Repositionnement",
+     "en": "rejuvenation",
+     "es": "rejuvenecimiento",
+     "definition": "Renewal of a stagnating destination through new products, markets or investment."
+    }
+   ],
+   "exemple": {
+    "fictif": true,
+    "texte": "A Mediterranean resort built for sun-and-sea package holidays in the 1970s sees its numbers fall in the 2000s; it renovates its seafront, develops conferences and cultural events, and attracts visitors outside summer: this is an attempt at rejuvenation."
+   },
+   "confusions": [
+    {
+     "a": "Stagnation",
+     "b": "Decline",
+     "explication": "Stagnation is the plateau at capacity; decline is a fall in visitors that follows if nothing is done."
+    }
+   ],
+   "verification": [
+    "List the stages of Butler's cycle in order.",
+    "Why is the model not a law?"
+   ],
+   "sources": [
+    "src.butler-1980"
+   ],
+   "verifieLe": "2026-12-05"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q.tou.durable.001",
+   "notion": "tou.durable.definition",
+   "format": "unique",
+   "niveau": 1,
+   "competence": "definir",
+   "enonce": "According to UNEP and UNWTO (2005), sustainable tourism is tourism that:",
+   "choix": [
+    {
+     "id": "a",
+     "texte": "Takes full account of its current and future economic, social and environmental impacts",
+     "correct": true,
+     "explication": "The definition covers three dimensions and both present and future."
+    },
+    {
+     "id": "b",
+     "texte": "Takes place only in natural areas",
+     "correct": false,
+     "explication": "That describes ecotourism, a product, not the principle."
+    },
+    {
+     "id": "c",
+     "texte": "Limits the number of international tourists",
+     "correct": false,
+     "explication": "Sustainability concerns impacts and management, not a fixed limit."
+    },
+    {
+     "id": "d",
+     "texte": "Is reserved for small groups",
+     "correct": false,
+     "explication": "The principle applies to all forms of tourism, including mass tourism."
+    }
+   ]
+  },
+  {
+   "id": "q.tou.durable.002",
+   "notion": "tou.durable.surtourisme",
+   "format": "unique",
+   "niveau": 1,
+   "competence": "connaitre",
+   "enonce": "In Doxey's Irridex, the stage that follows apathy is:",
+   "choix": [
+    {
+     "id": "a",
+     "texte": "Annoyance (irritation)",
+     "correct": true,
+     "explication": "Euphoria, apathy, annoyance, antagonism."
+    },
+    {
+     "id": "b",
+     "texte": "Euphoria",
+     "correct": false,
+     "explication": "Euphoria is the first stage."
+    },
+    {
+     "id": "c",
+     "texte": "Rejuvenation",
+     "correct": false,
+     "explication": "Rejuvenation belongs to Butler's cycle."
+    },
+    {
+     "id": "d",
+     "texte": "Consolidation",
+     "correct": false,
+     "explication": "Consolidation belongs to Butler's cycle."
+    }
+   ]
+  },
+  {
+   "id": "q.tou.durable.003",
+   "notion": "tou.durable.cycle",
+   "format": "unique",
+   "niveau": 2,
+   "competence": "appliquer",
+   "enonce": "A resort has reached its capacity, its image is ageing and visitor numbers stopped growing. In Butler's model it is at the stage of:",
+   "choix": [
+    {
+     "id": "a",
+     "texte": "Stagnation",
+     "correct": true,
+     "explication": "Capacity reached and ageing image characterise stagnation."
+    },
+    {
+     "id": "b",
+     "texte": "Exploration",
+     "correct": false,
+     "explication": "Exploration is the first stage, with few visitors."
+    },
+    {
+     "id": "c",
+     "texte": "Development",
+     "correct": false,
+     "explication": "Development is a stage of rapid growth."
+    },
+    {
+     "id": "d",
+     "texte": "Involvement",
+     "correct": false,
+     "explication": "Involvement is when residents start providing services."
+    }
+   ]
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "f.tou.durable.001",
+   "notions": [
+    "tou.durable.definition",
+    "tou.durable.surtourisme",
+    "tou.durable.cycle"
+   ],
+   "question": "Define sustainable tourism and overtourism, and name the stages of Doxey's and Butler's models.",
+   "reponse": "Sustainable tourism takes full account of its current and future economic, social and environmental impacts, addressing the needs of visitors, the industry, the environment and host communities (UNEP-UNWTO 2005). Overtourism: excessive negative impact of tourism on residents' quality of life and/or visitors' experience. Doxey: euphoria, apathy, annoyance, antagonism. Butler: exploration, involvement, development, consolidation, stagnation, then decline or rejuvenation.",
+   "indispensables": [
+    "Three dimensions",
+    "Residents and visitors",
+    "Doxey's four stages",
+    "Butler's stages and two outcomes"
+   ]
+  }
+ ],
+ "exercices": [
+  {
+   "id": "e.tou.durable.01",
+   "notions": [
+    "tou.durable.surtourisme",
+    "tou.durable.definition"
+   ],
+   "type": "analyse",
+   "niveau": 3,
+   "fictif": true,
+   "titre": "Advise a destination under pressure",
+   "enonce": "A small historic town receives 2 million visitors a year, 70% of them in July and August, mostly day visitors arriving by coach and cruise ship. Rents have risen sharply as flats are converted into holiday rentals, and residents have started protesting.",
+   "questions": [
+    {
+     "id": "1",
+     "consigne": "Identify the stage of Doxey's Irridex and justify it, then propose three measures to manage visitor flows, explaining how each one addresses a dimension of sustainability.",
+     "reponse": {
+      "type": "libre",
+      "criteres": [
+       "Stage: annoyance moving towards antagonism (protests)",
+       "Concentration in time and space identified as the core problem",
+       "At least three flow-management measures",
+       "Each measure linked to an environmental, social or economic dimension"
+      ],
+      "corrige": "The town is at the annoyance stage, moving towards antagonism since residents protest. The problem is concentration (two months, day visitors, coaches and cruises) and housing pressure. Measures: (1) booking slots and a day-visitor fee at peak times (social: less crowding; economic: revenue for services); (2) regulation of holiday rentals (social: housing for residents); (3) promotion of off-season events and nearby sites (economic: year-round jobs; environmental: less peak pressure)."
+     },
+     "correction": [
+      "Doxey's stages are read from residents' attitudes: protests indicate annoyance or antagonism.",
+      "Good answers link each measure to a dimension of sustainable tourism instead of only reducing numbers."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -588,7 +588,7 @@
   {
    "id": "tou",
    "titre": "Introduction au tourisme international",
-   "langue": "fr",
+   "langue": "en",
    "annee": "L3",
    "statut": "ORL",
    "semestres": [
@@ -597,8 +597,8 @@
    "enseignant": "",
    "couleur": "mint",
    "categorie": "Commerce international",
-   "completude": "absente",
-   "noteCompletude": "Matière confirmée par l'emploi du temps du semestre 5 (« Intro international tourism », CM et TD le lundi). Son contenu n'est pas encore disponible : aucun syllabus ni support de cours n'a pu être lu (les fichiers transmis depuis Celene sont des pages de connexion). Elle sera rédigée à partir des supports du cours dès qu'ils seront fournis.",
+   "completude": "incomplete",
+   "noteCompletude": "Cours provisoire rédigé en anglais à partir de sources officielles publiques (Nations unies et ONU Tourisme, Atout France) et d'ouvrages de référence, en attendant les supports de l'enseignant (fichiers Celene non lisibles). Le plan et le contenu peuvent différer du programme réel : ils seront corrigés dès réception des supports.",
    "emploiDuTemps": {
     "intitule": "Intro international tourism",
     "seances": [
@@ -606,7 +606,118 @@
      "TD"
     ]
    },
-   "chapitres": []
+   "chapitres": [
+    {
+     "id": "tou.concepts",
+     "titre": "Defining tourism",
+     "notions": [
+      {
+       "id": "tou.concepts.visiteur",
+       "titre": "Travellers, visitors, tourists and same-day visitors",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.concepts.environnement",
+       "titre": "The usual environment",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.concepts.formes",
+       "titre": "Forms of tourism: domestic, inbound, outbound, internal, national, international",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.concepts.motifs",
+       "titre": "Main purposes of tourism trips",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.concepts.mesure",
+       "titre": "Measuring tourism: arrivals, overnight stays, expenditure",
+       "niveau": "A"
+      }
+     ]
+    },
+    {
+     "id": "tou.flux",
+     "titre": "History and flows of international tourism",
+     "notions": [
+      {
+       "id": "tou.flux.histoire",
+       "titre": "From the Grand Tour to mass tourism",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.flux.monde",
+       "titre": "World tourism flows today",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.flux.france",
+       "titre": "France, a leading destination",
+       "niveau": "F"
+      }
+     ]
+    },
+    {
+     "id": "tou.systeme",
+     "titre": "The tourism system and industry",
+     "notions": [
+      {
+       "id": "tou.systeme.leiper",
+       "titre": "The tourism system (Leiper's model)",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.systeme.acteurs",
+       "titre": "The actors of the tourism industry",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.systeme.distribution",
+       "titre": "Distribution: from travel agencies to online platforms",
+       "niveau": "A"
+      }
+     ]
+    },
+    {
+     "id": "tou.economie",
+     "titre": "The economics of international tourism",
+     "notions": [
+      {
+       "id": "tou.economie.balance",
+       "titre": "Tourism as an export: the balance of payments",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.economie.multiplicateur",
+       "titre": "Multiplier effect and leakages",
+       "niveau": "A"
+      }
+     ]
+    },
+    {
+     "id": "tou.durable",
+     "titre": "Impacts and sustainability",
+     "notions": [
+      {
+       "id": "tou.durable.definition",
+       "titre": "Sustainable tourism",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.durable.surtourisme",
+       "titre": "Overtourism and residents' attitudes (Doxey's Irridex)",
+       "niveau": "F"
+      },
+      {
+       "id": "tou.durable.cycle",
+       "titre": "The life cycle of a destination (Butler's model)",
+       "niveau": "A"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "dai",

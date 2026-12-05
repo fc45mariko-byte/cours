@@ -825,5 +825,80 @@
     "url": "https://eur-lex.europa.eu/",
     "acces": "reference",
     "pertinence": "Relations commerciales UE-Royaume-Uni après le Brexit"
+  },
+  {
+    "id": "src.irts-2008",
+    "titre": "International Recommendations for Tourism Statistics 2008",
+    "auteur": "United Nations (Department of Economic and Social Affairs, Statistics Division) and World Tourism Organization",
+    "url": "https://unstats.un.org/UNSD/trade/IRTS/IRTS%202008%20unedited.pdf",
+    "consulte": "2026-12-05",
+    "acces": "lu",
+    "pertinence": "Definitions of visitor, tourist, usual environment, forms of tourism, purposes, tourism expenditure"
+  },
+  {
+    "id": "src.untourism-barometre-2025",
+    "titre": "International tourism recovers pre-pandemic levels in 2024 (World Tourism Barometer, January 2025)",
+    "auteur": "UN Tourism",
+    "url": "https://www.untourism.int/news/international-tourism-recovers-pre-pandemic-levels-in-2024",
+    "consulte": "2026-12-05",
+    "acces": "extrait",
+    "pertinence": "World and regional international tourism figures for 2024 (the site blocks automated reading: figures taken from the press release as reported by search results)"
+  },
+  {
+    "id": "src.atout-memento-2024",
+    "titre": "Mémento – Portrait de l'année touristique 2024",
+    "auteur": "Atout France / France Tourisme Observation",
+    "url": "https://www.atout-france.fr/system/files/2025-05/M%C3%A9mento%20-%20Portrait%20de%20l%27ann%C3%A9e%20touristique%202024%20-%20Mai%202025.pdf",
+    "consulte": "2026-12-05",
+    "acces": "lu",
+    "pertinence": "Key figures of tourism in France in 2024 (arrivals, receipts, nights, jobs, balance of payments)"
+  },
+  {
+    "id": "src.boyer-histoire-tourisme",
+    "titre": "Histoire générale du tourisme du XVIe au XXIe siècle",
+    "auteur": "Marc Boyer, L'Harmattan, 2005",
+    "consulte": "2026-12-05",
+    "acces": "reference",
+    "pertinence": "History of tourism: Grand Tour, organised travel, mass tourism"
+  },
+  {
+    "id": "src.leiper-1979",
+    "titre": "The framework of tourism: towards a definition of tourism, tourist, and the tourist industry",
+    "auteur": "Neil Leiper, Annals of Tourism Research, 6(4), 1979",
+    "consulte": "2026-12-05",
+    "acces": "reference",
+    "pertinence": "Tourism system model"
+  },
+  {
+    "id": "src.butler-1980",
+    "titre": "The concept of a tourist area cycle of evolution: implications for management of resources",
+    "auteur": "Richard W. Butler, The Canadian Geographer, 24(1), 1980",
+    "consulte": "2026-12-05",
+    "acces": "reference",
+    "pertinence": "Tourism area life cycle"
+  },
+  {
+    "id": "src.doxey-1975",
+    "titre": "A causation theory of visitor-resident irritants: methodology and research inferences",
+    "auteur": "George V. Doxey, Travel and Tourism Research Association, 6th annual conference proceedings, 1975",
+    "consulte": "2026-12-05",
+    "acces": "reference",
+    "pertinence": "Irridex: residents' attitudes towards tourists"
+  },
+  {
+    "id": "src.unep-unwto-2005",
+    "titre": "Making Tourism More Sustainable: A Guide for Policy Makers",
+    "auteur": "UNEP and World Tourism Organization, 2005",
+    "consulte": "2026-12-05",
+    "acces": "reference",
+    "pertinence": "Definition and dimensions of sustainable tourism; economic benefits and leakages"
+  },
+  {
+    "id": "src.unwto-2018-overtourism",
+    "titre": "'Overtourism'? Understanding and Managing Urban Tourism Growth beyond Perceptions",
+    "auteur": "World Tourism Organization, 2018",
+    "consulte": "2026-12-05",
+    "acces": "reference",
+    "pertinence": "Definition of overtourism and management strategies"
   }
 ]

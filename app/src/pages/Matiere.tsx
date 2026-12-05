@@ -34,6 +34,7 @@ export function Matiere({ id }: { id: string }) {
         </div>
       )}
       {m.statut === 'COMP' && <p class="encadre attention small">Cette matière ne figure pas dans la maquette d’Orléans consultée : c’est un complément fréquent dans d’autres licences LEA commerce international.</p>}
+      {m.completude === 'incomplete' && m.noteCompletude && <p class="encadre attention small">{m.noteCompletude}</p>}
       {m.statut === 'ORL?' && m.completude !== 'absente' && <p class="encadre attention small">Sa place exacte dans la maquette en vigueur reste à confirmer.</p>}
       {m.languesEtudiees && <p class="small muted">Matière de traduction : consignes et méthode en français, textes en {m.languesEtudiees.map((l) => LIBELLE_LANGUE[l].toLowerCase()).join(' et ')}.</p>}
 
